@@ -144,6 +144,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul>
 </li>
   <li><a href="#affectiv-reaction" id="toc-affectiv-reaction" class="nav-link" data-scroll-target="#affectiv-reaction">Affectiv reaction</a></li>
+  <li><a href="#situation-selection" id="toc-situation-selection" class="nav-link" data-scroll-target="#situation-selection">Situation Selection</a></li>
   </ul>
 </li>
   </ul></nav>
@@ -254,8 +255,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>    <span class="co"># scaling</span></span>
 <span>    <span class="va">ten_s</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">tendencies</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="va">scale</span> <span class="op">+</span> <span class="fl">0.5</span></span>
 <span>    <span class="va">sit_s</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">situation</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="va">scale</span> <span class="op">+</span> <span class="fl">0.5</span></span>
+<span></span>
+<span>    <span class="co"># precision has to by checked carfully</span></span>
+<span>    <span class="va">precision</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">ten_s</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ten_s</span><span class="op">)</span> <span class="op">*</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">scale</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">/</span><span class="op">(</span><span class="va">var0</span> <span class="op">*</span> <span class="va">tendencies</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">tendencies</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span></span>
 <span>    </span>
-<span>    <span class="va">precision</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">ten_s</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ten_s</span><span class="op">)</span> <span class="op">*</span> <span class="va">scale</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">/</span><span class="op">(</span><span class="va">var0</span> <span class="op">*</span> <span class="va">tendencies</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">tendencies</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span></span>
 <span>    <span class="va">a</span> <span class="op">&lt;-</span> <span class="va">precision</span> <span class="op">*</span> <span class="va">ten_s</span></span>
 <span>    <span class="va">b</span> <span class="op">&lt;-</span> <span class="va">precision</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ten_s</span><span class="op">)</span></span>
 <span>    </span>
@@ -265,19 +268,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">similarity</span><span class="op">(</span>tendencies <span class="op">=</span> <span class="fl">0.5</span>, var0 <span class="op">=</span> <span class="fl">0.04</span>, situation <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">similarity</span><span class="op">(</span>tendencies <span class="op">=</span> <span class="fl">0.5</span>, var0 <span class="op">=</span> <span class="fl">0.2</span><span class="op">^</span><span class="fl">2</span>, situation <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1</code></pre>
 </div>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">similarity</span><span class="op">(</span>tendencies <span class="op">=</span> <span class="fl">0.3</span>, var0 <span class="op">=</span> <span class="fl">0.04</span>, situation <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">similarity</span><span class="op">(</span>tendencies <span class="op">=</span> <span class="fl">0.3</span>, var0 <span class="op">=</span> <span class="fl">0.2</span><span class="op">^</span><span class="fl">2</span>, situation <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1</code></pre>
 </div>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">similarity</span><span class="op">(</span>tendencies <span class="op">=</span> <span class="fl">0.1</span>, var0 <span class="op">=</span> <span class="fl">0.04</span>, situation <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">similarity</span><span class="op">(</span>tendencies <span class="op">=</span> <span class="fl">0.1</span>, var0 <span class="op">=</span> <span class="fl">0.2</span><span class="op">^</span><span class="fl">2</span>, situation <span class="op">=</span> <span class="fl">0.1</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.9999999</code></pre>
 </div>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu">similarity</span><span class="op">(</span>tendencies <span class="op">=</span> <span class="fl">0.1</span>, var0 <span class="op">=</span> <span class="fl">0.04</span>, situation <span class="op">=</span> <span class="va">x</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">y</span> <span class="op">&lt;-</span> <span class="fu">similarity</span><span class="op">(</span>tendencies <span class="op">=</span> <span class="fl">0.5</span>, var0 <span class="op">=</span> <span class="fl">0.2</span><span class="op">^</span><span class="fl">2</span>, situation <span class="op">=</span> <span class="va">x</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">x</span>,<span class="va">y</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
@@ -287,79 +290,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section></section><section id="affectiv-reaction" class="level2"><h2 class="anchored" data-anchor-id="affectiv-reaction">Affectiv reaction</h2>
+<p>For affective modulation, the normalized <code>dbeta</code> function is used. Maximum positive affect occurs when the situation and tendency coincide (1). For affective coping, the variance of the curve is adjusted. With maximum proficiency and maximum resources, the variance is</p>
 <div class="cell">
 <div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">affect</span> <span class="op">&lt;-</span> <span class="kw">function</span> <span class="op">(</span><span class="va">situation</span>,</span>
 <span>                    <span class="va">tendencies</span>, </span>
 <span>                    <span class="va">var0</span>, </span>
-<span>                    <span class="va">coping</span> <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>                    <span class="va">proficiency</span> <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>                    <span class="va">resources</span> <span class="op">=</span> <span class="fl">0</span>,</span>
 <span>                    <span class="va">scale</span> <span class="op">=</span> <span class="fl">1000</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="co"># scaling</span></span>
 <span>    <span class="va">ten_s</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">tendencies</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="va">scale</span> <span class="op">+</span> <span class="fl">0.5</span></span>
 <span>    <span class="va">sit_s</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">situation</span> <span class="op">-</span> <span class="fl">0.5</span><span class="op">)</span> <span class="op">/</span> <span class="va">scale</span> <span class="op">+</span> <span class="fl">0.5</span></span>
 <span>    </span>
-<span>    <span class="va">max_coping</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="va">var0</span>, <span class="fl">0.9</span><span class="op">)</span></span>
-<span>    <span class="va">var_sit</span> <span class="op">&lt;-</span> <span class="va">var0</span> <span class="op">+</span> <span class="va">max_coping</span> <span class="op">*</span> <span class="va">coping</span> <span class="op">*</span> <span class="va">resources</span></span>
+<span>    <span class="va">max_coping</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="va">var0</span>, <span class="fl">1</span> <span class="op">-</span> <span class="va">var0</span><span class="op">)</span></span>
+<span>    <span class="va">var_sit</span> <span class="op">&lt;-</span> <span class="va">var0</span> <span class="op">+</span> <span class="va">max_coping</span> <span class="op">*</span> <span class="va">proficiency</span> <span class="op">*</span> <span class="va">resources</span></span>
+<span></span>
+<span>    <span class="co"># precision has to by checked carfully</span></span>
+<span>    <span class="va">precision</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">ten_s</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ten_s</span><span class="op">)</span> <span class="op">*</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">scale</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">/</span><span class="op">(</span><span class="va">var_sit</span> <span class="op">*</span> <span class="va">tendencies</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">tendencies</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span></span>
 <span>    </span>
-<span>    <span class="va">precision</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">ten_s</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ten_s</span><span class="op">)</span> <span class="op">*</span> <span class="va">scale</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">/</span><span class="op">(</span><span class="va">var_sit</span> <span class="op">*</span> <span class="va">tendencies</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">tendencies</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span></span>
 <span>    <span class="va">a</span> <span class="op">&lt;-</span> <span class="va">precision</span> <span class="op">*</span> <span class="va">ten_s</span></span>
 <span>    <span class="va">b</span> <span class="op">&lt;-</span> <span class="va">precision</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">ten_s</span><span class="op">)</span></span>
 <span>    </span>
 <span>    <span class="va">affect</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Beta.html">dbeta</a></span><span class="op">(</span><span class="va">sit_s</span>, <span class="va">a</span>, <span class="va">b</span><span class="op">)</span></span>
 <span></span>
-<span>    <span class="co"># norming</span></span>
+<span>    <span class="co"># normalizing</span></span>
 <span>    <span class="va">modus</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="op">(</span><span class="va">a</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">a</span> <span class="op">+</span> <span class="va">b</span> <span class="op">-</span> <span class="fl">2</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">0</span><span class="op">)</span></span>
 <span>    <span class="va">affect</span> <span class="op">&lt;-</span> <span class="va">affect</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/Beta.html">dbeta</a></span><span class="op">(</span><span class="va">modus</span>, <span class="va">a</span>, <span class="va">b</span><span class="op">)</span></span>
 <span>    </span>
 <span>    <span class="va">affect</span></span>
 <span><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>plot</p>
+<p><strong>Plot for a single agent</strong> with tendency 0.5 and variation 0.1 at different proficiency and resource levels:</p>
+<ul>
+<li><p><strong>Red:</strong> immediate affective reactions without modulation.</p></li>
+<li><p><strong>Green:</strong> modulation with 0.5 proficiency and 0.5 resources.</p></li>
+<li><p><strong>Blue:</strong> maximum modulation with 1 proficiency and 1 resources.</p></li>
+</ul>
 <div class="cell">
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">resources_vals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.5</span><span class="op">)</span></span>
-<span><span class="va">coping_vals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">1</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Parameterkombinationen erzeugen</span></span>
-<span><span class="va">params</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/expand.grid.html">expand.grid</a></span><span class="op">(</span>resources <span class="op">=</span> <span class="va">resources_vals</span>,</span>
-<span>                      coping <span class="op">=</span> <span class="va">coping_vals</span>,</span>
-<span>                      KEEP.OUT.ATTRS <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>                      stringsAsFactors <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Datenrahmen vorbereiten</span></span>
-<span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Schleife statt purrr</span></span>
-<span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">params</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">r</span> <span class="op">&lt;-</span> <span class="va">params</span><span class="op">$</span><span class="va">resources</span><span class="op">[</span><span class="va">i</span><span class="op">]</span></span>
-<span>  <span class="va">c</span> <span class="op">&lt;-</span> <span class="va">params</span><span class="op">$</span><span class="va">coping</span><span class="op">[</span><span class="va">i</span><span class="op">]</span></span>
-<span>  </span>
-<span>  <span class="va">temp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
-<span>    situation <span class="op">=</span> <span class="va">x</span>,</span>
-<span>    affect <span class="op">=</span> <span class="fu">affect</span><span class="op">(</span></span>
-<span>      tendencies <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>      var0 <span class="op">=</span> <span class="fl">0.05</span>,</span>
-<span>      situation <span class="op">=</span> <span class="va">x</span>,</span>
-<span>      resources <span class="op">=</span> <span class="va">r</span>,</span>
-<span>      coping <span class="op">=</span> <span class="va">c</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    resources <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span>,</span>
-<span>    coping <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">c</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span>  </span>
-<span>  <span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">rbind</a></span><span class="op">(</span><span class="va">df</span>, <span class="va">temp</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="co"># Plotten</span></span>
-<span><span class="fu">ggplot</span><span class="op">(</span><span class="va">df</span>, <span class="fu">aes</span><span class="op">(</span>x <span class="op">=</span> <span class="va">situation</span>, y <span class="op">=</span> <span class="va">affect</span>, color <span class="op">=</span> <span class="va">resources</span>, linetype <span class="op">=</span> <span class="va">coping</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">geom_line</span><span class="op">(</span>size <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">theme_minimal</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Affect for combinations of resources and coping"</span>,</span>
-<span>       color <span class="op">=</span> <span class="st">"Resources"</span>,</span>
-<span>       linetype <span class="op">=</span> <span class="st">"Coping"</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-ℹ Please use `linewidth` instead.</code></pre>
-</div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="Personality_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" width="672"></p>
@@ -367,6 +334,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+</section><section id="situation-selection" class="level2"><h2 class="anchored" data-anchor-id="situation-selection">Situation Selection</h2>
+<p>Situation selection is performed, as in the master program, by <strong>weighting and summing three components</strong>.</p>
 
 
 <!-- -->
@@ -842,190 +811,193 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
 });
 </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb26" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Personality"</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Hubert Bächli"</span></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup, include=FALSE}</span></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="in">knitr::opts_chunk$set(echo = TRUE)</span></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="in">library(here)</span></span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="in">library(tidyverse)</span></span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a><span class="fu"># Personality as Density</span></span>
-<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mapping with a Beta Distribution</span></span>
-<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>tendencies <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
-<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>confidenc <span class="ot">&lt;-</span> <span class="fl">0.8</span></span>
-<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>SD <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">-</span>confidenc)<span class="sc">/</span><span class="dv">2</span> <span class="co"># its not clear vor me at the moment how confidenc is defined</span></span>
-<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>Variation depending on the tendency (for the agent or with respect to a specific dimension X)</span>
-<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>var0 <span class="ot">&lt;-</span> SD<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (tendencies<span class="sc">*</span>(<span class="dv">1</span><span class="sc">-</span>tendencies))</span>
-<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a>var0</span>
-<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a>Betaparameter</span>
-<span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-37"><a href="#cb26-37" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-38"><a href="#cb26-38" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">/</span>var0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> tendencies </span>
-<span id="cb26-39"><a href="#cb26-39" aria-hidden="true" tabindex="-1"></a>a</span>
-<span id="cb26-40"><a href="#cb26-40" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">/</span>var0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> tendencies)</span>
-<span id="cb26-41"><a href="#cb26-41" aria-hidden="true" tabindex="-1"></a>b</span>
-<span id="cb26-42"><a href="#cb26-42" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-43"><a href="#cb26-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-44"><a href="#cb26-44" aria-hidden="true" tabindex="-1"></a>plot</span>
-<span id="cb26-45"><a href="#cb26-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-48"><a href="#cb26-48" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-49"><a href="#cb26-49" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">1</span>,<span class="fl">0.0001</span>)</span>
-<span id="cb26-50"><a href="#cb26-50" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">dbeta</span>(x,a,b)</span>
-<span id="cb26-51"><a href="#cb26-51" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x,y)</span>
-<span id="cb26-52"><a href="#cb26-52" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-53"><a href="#cb26-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-54"><a href="#cb26-54" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cognitiv reaction</span></span>
-<span id="cb26-55"><a href="#cb26-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-56"><a href="#cb26-56" aria-hidden="true" tabindex="-1"></a>calculation for similarity</span>
-<span id="cb26-57"><a href="#cb26-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-60"><a href="#cb26-60" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-61"><a href="#cb26-61" aria-hidden="true" tabindex="-1"></a>similarity <span class="ot">&lt;-</span> <span class="cf">function</span> (tendencies, var0, situation) {</span>
-<span id="cb26-62"><a href="#cb26-62" aria-hidden="true" tabindex="-1"></a>    a <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">/</span>var0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> tendencies </span>
-<span id="cb26-63"><a href="#cb26-63" aria-hidden="true" tabindex="-1"></a>    b <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">/</span>var0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> tendencies)</span>
-<span id="cb26-64"><a href="#cb26-64" aria-hidden="true" tabindex="-1"></a>    similarity <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fu">pbeta</span>(situation, a, b) <span class="sc">-</span> <span class="fl">0.5</span>)</span>
-<span id="cb26-65"><a href="#cb26-65" aria-hidden="true" tabindex="-1"></a>    similarity <span class="ot">&lt;-</span> (<span class="fl">0.5</span> <span class="sc">-</span> similarity) <span class="sc">*</span> <span class="dv">2</span></span>
-<span id="cb26-66"><a href="#cb26-66" aria-hidden="true" tabindex="-1"></a>    similarity</span>
-<span id="cb26-67"><a href="#cb26-67" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb26-68"><a href="#cb26-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-69"><a href="#cb26-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-70"><a href="#cb26-70" aria-hidden="true" tabindex="-1"></a>plot</span>
-<span id="cb26-71"><a href="#cb26-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-74"><a href="#cb26-74" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-75"><a href="#cb26-75" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.5</span>, <span class="at">var0 =</span> <span class="fl">0.04</span>, <span class="at">situation =</span> x)</span>
-<span id="cb26-76"><a href="#cb26-76" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x,y)</span>
-<span id="cb26-77"><a href="#cb26-77" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-78"><a href="#cb26-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-79"><a href="#cb26-79" aria-hidden="true" tabindex="-1"></a>This is working perfectly for symmetric distribution</span>
-<span id="cb26-80"><a href="#cb26-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-83"><a href="#cb26-83" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-84"><a href="#cb26-84" aria-hidden="true" tabindex="-1"></a><span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.5</span>, <span class="at">var0 =</span> <span class="fl">0.04</span>, <span class="at">situation =</span> <span class="fl">0.5</span>)</span>
-<span id="cb26-85"><a href="#cb26-85" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-86"><a href="#cb26-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-87"><a href="#cb26-87" aria-hidden="true" tabindex="-1"></a><span class="fu">### Problem</span></span>
-<span id="cb26-88"><a href="#cb26-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-89"><a href="#cb26-89" aria-hidden="true" tabindex="-1"></a>But it is not working for asymmetric distributions! So if the tendency is 0.3, it produces a deviation because the median and the mean are not equal</span>
-<span id="cb26-90"><a href="#cb26-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-93"><a href="#cb26-93" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-94"><a href="#cb26-94" aria-hidden="true" tabindex="-1"></a><span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.3</span>, <span class="at">var0 =</span> <span class="fl">0.04</span>, <span class="at">situation =</span> <span class="fl">0.3</span>)</span>
-<span id="cb26-95"><a href="#cb26-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-96"><a href="#cb26-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-97"><a href="#cb26-97" aria-hidden="true" tabindex="-1"></a><span class="fu">### Solution</span></span>
-<span id="cb26-98"><a href="#cb26-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-99"><a href="#cb26-99" aria-hidden="true" tabindex="-1"></a>The simplest way to address this problem seems to be to use only the central region of the Beta distribution. In this region, the Beta distribution is asymptotically similar to a normal distribution, so the skewness no longer plays a significant role.</span>
-<span id="cb26-100"><a href="#cb26-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-103"><a href="#cb26-103" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-104"><a href="#cb26-104" aria-hidden="true" tabindex="-1"></a>similarity <span class="ot">&lt;-</span> <span class="cf">function</span> (tendencies, var0, situation, <span class="at">scale =</span> <span class="dv">1000</span>) {</span>
-<span id="cb26-105"><a href="#cb26-105" aria-hidden="true" tabindex="-1"></a>    <span class="co"># scaling</span></span>
-<span id="cb26-106"><a href="#cb26-106" aria-hidden="true" tabindex="-1"></a>    ten_s <span class="ot">&lt;-</span> (tendencies <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> scale <span class="sc">+</span> <span class="fl">0.5</span></span>
-<span id="cb26-107"><a href="#cb26-107" aria-hidden="true" tabindex="-1"></a>    sit_s <span class="ot">&lt;-</span> (situation <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> scale <span class="sc">+</span> <span class="fl">0.5</span></span>
-<span id="cb26-108"><a href="#cb26-108" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb26-109"><a href="#cb26-109" aria-hidden="true" tabindex="-1"></a>    precision <span class="ot">&lt;-</span> (ten_s <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ten_s) <span class="sc">*</span> scale<span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>(var0 <span class="sc">*</span> tendencies <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> tendencies)) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb26-110"><a href="#cb26-110" aria-hidden="true" tabindex="-1"></a>    a <span class="ot">&lt;-</span> precision <span class="sc">*</span> ten_s</span>
-<span id="cb26-111"><a href="#cb26-111" aria-hidden="true" tabindex="-1"></a>    b <span class="ot">&lt;-</span> precision <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ten_s)</span>
-<span id="cb26-112"><a href="#cb26-112" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb26-113"><a href="#cb26-113" aria-hidden="true" tabindex="-1"></a>    similarity <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fu">pbeta</span>(sit_s, a, b) <span class="sc">-</span> <span class="fl">0.5</span>)</span>
-<span id="cb26-114"><a href="#cb26-114" aria-hidden="true" tabindex="-1"></a>    similarity <span class="ot">&lt;-</span> (<span class="fl">0.5</span> <span class="sc">-</span> similarity) <span class="sc">*</span> <span class="dv">2</span></span>
-<span id="cb26-115"><a href="#cb26-115" aria-hidden="true" tabindex="-1"></a>    similarity</span>
-<span id="cb26-116"><a href="#cb26-116" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb26-117"><a href="#cb26-117" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-118"><a href="#cb26-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-121"><a href="#cb26-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-122"><a href="#cb26-122" aria-hidden="true" tabindex="-1"></a><span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.5</span>, <span class="at">var0 =</span> <span class="fl">0.04</span>, <span class="at">situation =</span> <span class="fl">0.5</span>)</span>
-<span id="cb26-123"><a href="#cb26-123" aria-hidden="true" tabindex="-1"></a><span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.3</span>, <span class="at">var0 =</span> <span class="fl">0.04</span>, <span class="at">situation =</span> <span class="fl">0.3</span>)</span>
-<span id="cb26-124"><a href="#cb26-124" aria-hidden="true" tabindex="-1"></a><span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.1</span>, <span class="at">var0 =</span> <span class="fl">0.04</span>, <span class="at">situation =</span> <span class="fl">0.1</span>)</span>
-<span id="cb26-125"><a href="#cb26-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-126"><a href="#cb26-126" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.1</span>, <span class="at">var0 =</span> <span class="fl">0.04</span>, <span class="at">situation =</span> x)</span>
-<span id="cb26-127"><a href="#cb26-127" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x,y)</span>
-<span id="cb26-128"><a href="#cb26-128" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-129"><a href="#cb26-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-130"><a href="#cb26-130" aria-hidden="true" tabindex="-1"></a><span class="fu">## Affectiv reaction</span></span>
-<span id="cb26-131"><a href="#cb26-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-134"><a href="#cb26-134" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-135"><a href="#cb26-135" aria-hidden="true" tabindex="-1"></a>affect <span class="ot">&lt;-</span> <span class="cf">function</span> (situation,</span>
-<span id="cb26-136"><a href="#cb26-136" aria-hidden="true" tabindex="-1"></a>                    tendencies, </span>
-<span id="cb26-137"><a href="#cb26-137" aria-hidden="true" tabindex="-1"></a>                    var0, </span>
-<span id="cb26-138"><a href="#cb26-138" aria-hidden="true" tabindex="-1"></a>                    <span class="at">coping =</span> <span class="dv">0</span>,</span>
-<span id="cb26-139"><a href="#cb26-139" aria-hidden="true" tabindex="-1"></a>                    <span class="at">resources =</span> <span class="dv">0</span>,</span>
-<span id="cb26-140"><a href="#cb26-140" aria-hidden="true" tabindex="-1"></a>                    <span class="at">scale =</span> <span class="dv">1000</span>) {</span>
-<span id="cb26-141"><a href="#cb26-141" aria-hidden="true" tabindex="-1"></a>    <span class="co"># scaling</span></span>
-<span id="cb26-142"><a href="#cb26-142" aria-hidden="true" tabindex="-1"></a>    ten_s <span class="ot">&lt;-</span> (tendencies <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> scale <span class="sc">+</span> <span class="fl">0.5</span></span>
-<span id="cb26-143"><a href="#cb26-143" aria-hidden="true" tabindex="-1"></a>    sit_s <span class="ot">&lt;-</span> (situation <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> scale <span class="sc">+</span> <span class="fl">0.5</span></span>
-<span id="cb26-144"><a href="#cb26-144" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb26-145"><a href="#cb26-145" aria-hidden="true" tabindex="-1"></a>    max_coping <span class="ot">&lt;-</span> <span class="fu">pmin</span>(var0, <span class="fl">0.9</span>)</span>
-<span id="cb26-146"><a href="#cb26-146" aria-hidden="true" tabindex="-1"></a>    var_sit <span class="ot">&lt;-</span> var0 <span class="sc">+</span> max_coping <span class="sc">*</span> coping <span class="sc">*</span> resources</span>
-<span id="cb26-147"><a href="#cb26-147" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb26-148"><a href="#cb26-148" aria-hidden="true" tabindex="-1"></a>    precision <span class="ot">&lt;-</span> (ten_s <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ten_s) <span class="sc">*</span> scale<span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>(var_sit <span class="sc">*</span> tendencies <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> tendencies)) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb26-149"><a href="#cb26-149" aria-hidden="true" tabindex="-1"></a>    a <span class="ot">&lt;-</span> precision <span class="sc">*</span> ten_s</span>
-<span id="cb26-150"><a href="#cb26-150" aria-hidden="true" tabindex="-1"></a>    b <span class="ot">&lt;-</span> precision <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ten_s)</span>
-<span id="cb26-151"><a href="#cb26-151" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb26-152"><a href="#cb26-152" aria-hidden="true" tabindex="-1"></a>    affect <span class="ot">&lt;-</span> <span class="fu">dbeta</span>(sit_s, a, b)</span>
-<span id="cb26-153"><a href="#cb26-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-154"><a href="#cb26-154" aria-hidden="true" tabindex="-1"></a>    <span class="co"># norming</span></span>
-<span id="cb26-155"><a href="#cb26-155" aria-hidden="true" tabindex="-1"></a>    modus <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="fu">pmin</span>((a <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> (a <span class="sc">+</span> b <span class="sc">-</span> <span class="dv">2</span>), <span class="dv">1</span>), <span class="dv">0</span>)</span>
-<span id="cb26-156"><a href="#cb26-156" aria-hidden="true" tabindex="-1"></a>    affect <span class="ot">&lt;-</span> affect <span class="sc">/</span> <span class="fu">dbeta</span>(modus, a, b)</span>
-<span id="cb26-157"><a href="#cb26-157" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb26-158"><a href="#cb26-158" aria-hidden="true" tabindex="-1"></a>    affect</span>
-<span id="cb26-159"><a href="#cb26-159" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb26-160"><a href="#cb26-160" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb26-161"><a href="#cb26-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-162"><a href="#cb26-162" aria-hidden="true" tabindex="-1"></a>plot</span>
-<span id="cb26-163"><a href="#cb26-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-166"><a href="#cb26-166" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb26-167"><a href="#cb26-167" aria-hidden="true" tabindex="-1"></a>resources_vals <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>)</span>
-<span id="cb26-168"><a href="#cb26-168" aria-hidden="true" tabindex="-1"></a>coping_vals <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>)</span>
-<span id="cb26-169"><a href="#cb26-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-170"><a href="#cb26-170" aria-hidden="true" tabindex="-1"></a><span class="co"># Parameterkombinationen erzeugen</span></span>
-<span id="cb26-171"><a href="#cb26-171" aria-hidden="true" tabindex="-1"></a>params <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">resources =</span> resources_vals,</span>
-<span id="cb26-172"><a href="#cb26-172" aria-hidden="true" tabindex="-1"></a>                      <span class="at">coping =</span> coping_vals,</span>
-<span id="cb26-173"><a href="#cb26-173" aria-hidden="true" tabindex="-1"></a>                      <span class="at">KEEP.OUT.ATTRS =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb26-174"><a href="#cb26-174" aria-hidden="true" tabindex="-1"></a>                      <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb26-175"><a href="#cb26-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-176"><a href="#cb26-176" aria-hidden="true" tabindex="-1"></a><span class="co"># Datenrahmen vorbereiten</span></span>
-<span id="cb26-177"><a href="#cb26-177" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>()</span>
-<span id="cb26-178"><a href="#cb26-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-179"><a href="#cb26-179" aria-hidden="true" tabindex="-1"></a><span class="co"># Schleife statt purrr</span></span>
-<span id="cb26-180"><a href="#cb26-180" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(params)) {</span>
-<span id="cb26-181"><a href="#cb26-181" aria-hidden="true" tabindex="-1"></a>  r <span class="ot">&lt;-</span> params<span class="sc">$</span>resources[i]</span>
-<span id="cb26-182"><a href="#cb26-182" aria-hidden="true" tabindex="-1"></a>  c <span class="ot">&lt;-</span> params<span class="sc">$</span>coping[i]</span>
-<span id="cb26-183"><a href="#cb26-183" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb26-184"><a href="#cb26-184" aria-hidden="true" tabindex="-1"></a>  temp <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb26-185"><a href="#cb26-185" aria-hidden="true" tabindex="-1"></a>    <span class="at">situation =</span> x,</span>
-<span id="cb26-186"><a href="#cb26-186" aria-hidden="true" tabindex="-1"></a>    <span class="at">affect =</span> <span class="fu">affect</span>(</span>
-<span id="cb26-187"><a href="#cb26-187" aria-hidden="true" tabindex="-1"></a>      <span class="at">tendencies =</span> <span class="fl">0.5</span>,</span>
-<span id="cb26-188"><a href="#cb26-188" aria-hidden="true" tabindex="-1"></a>      <span class="at">var0 =</span> <span class="fl">0.05</span>,</span>
-<span id="cb26-189"><a href="#cb26-189" aria-hidden="true" tabindex="-1"></a>      <span class="at">situation =</span> x,</span>
-<span id="cb26-190"><a href="#cb26-190" aria-hidden="true" tabindex="-1"></a>      <span class="at">resources =</span> r,</span>
-<span id="cb26-191"><a href="#cb26-191" aria-hidden="true" tabindex="-1"></a>      <span class="at">coping =</span> c</span>
-<span id="cb26-192"><a href="#cb26-192" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb26-193"><a href="#cb26-193" aria-hidden="true" tabindex="-1"></a>    <span class="at">resources =</span> <span class="fu">factor</span>(r),</span>
-<span id="cb26-194"><a href="#cb26-194" aria-hidden="true" tabindex="-1"></a>    <span class="at">coping =</span> <span class="fu">factor</span>(c)</span>
-<span id="cb26-195"><a href="#cb26-195" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb26-196"><a href="#cb26-196" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb26-197"><a href="#cb26-197" aria-hidden="true" tabindex="-1"></a>  df <span class="ot">&lt;-</span> <span class="fu">rbind</span>(df, temp)</span>
-<span id="cb26-198"><a href="#cb26-198" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb26-199"><a href="#cb26-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-200"><a href="#cb26-200" aria-hidden="true" tabindex="-1"></a><span class="co"># Plotten</span></span>
-<span id="cb26-201"><a href="#cb26-201" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x =</span> situation, <span class="at">y =</span> affect, <span class="at">color =</span> resources, <span class="at">linetype =</span> coping)) <span class="sc">+</span></span>
-<span id="cb26-202"><a href="#cb26-202" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">size =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb26-203"><a href="#cb26-203" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb26-204"><a href="#cb26-204" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Affect for combinations of resources and coping"</span>,</span>
-<span id="cb26-205"><a href="#cb26-205" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="st">"Resources"</span>,</span>
-<span id="cb26-206"><a href="#cb26-206" aria-hidden="true" tabindex="-1"></a>       <span class="at">linetype =</span> <span class="st">"Coping"</span>)</span>
-<span id="cb26-207"><a href="#cb26-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-208"><a href="#cb26-208" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<div class="sourceCode" id="cb24" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Personality"</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Hubert Bächli"</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup, include=FALSE}</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="in">knitr::opts_chunk$set(echo = TRUE)</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="in">library(here)</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="in">library(tidyverse)</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="fu"># Personality as Density</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mapping with a Beta Distribution</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>tendencies <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>confidenc <span class="ot">&lt;-</span> <span class="fl">0.8</span></span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>SD <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">-</span>confidenc)<span class="sc">/</span><span class="dv">2</span> <span class="co"># its not clear vor me at the moment how confidenc is defined</span></span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>Variation depending on the tendency (for the agent or with respect to a specific dimension X)</span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>var0 <span class="ot">&lt;-</span> SD<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (tendencies<span class="sc">*</span>(<span class="dv">1</span><span class="sc">-</span>tendencies))</span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>var0</span>
+<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-33"><a href="#cb24-33" aria-hidden="true" tabindex="-1"></a>Betaparameter</span>
+<span id="cb24-34"><a href="#cb24-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-37"><a href="#cb24-37" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-38"><a href="#cb24-38" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">/</span>var0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> tendencies </span>
+<span id="cb24-39"><a href="#cb24-39" aria-hidden="true" tabindex="-1"></a>a</span>
+<span id="cb24-40"><a href="#cb24-40" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">/</span>var0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> tendencies)</span>
+<span id="cb24-41"><a href="#cb24-41" aria-hidden="true" tabindex="-1"></a>b</span>
+<span id="cb24-42"><a href="#cb24-42" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-43"><a href="#cb24-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-44"><a href="#cb24-44" aria-hidden="true" tabindex="-1"></a>plot</span>
+<span id="cb24-45"><a href="#cb24-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-48"><a href="#cb24-48" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-49"><a href="#cb24-49" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">1</span>,<span class="fl">0.0001</span>)</span>
+<span id="cb24-50"><a href="#cb24-50" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">dbeta</span>(x,a,b)</span>
+<span id="cb24-51"><a href="#cb24-51" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x,y)</span>
+<span id="cb24-52"><a href="#cb24-52" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-53"><a href="#cb24-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-54"><a href="#cb24-54" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cognitiv reaction</span></span>
+<span id="cb24-55"><a href="#cb24-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-56"><a href="#cb24-56" aria-hidden="true" tabindex="-1"></a>calculation for similarity</span>
+<span id="cb24-57"><a href="#cb24-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-60"><a href="#cb24-60" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-61"><a href="#cb24-61" aria-hidden="true" tabindex="-1"></a>similarity <span class="ot">&lt;-</span> <span class="cf">function</span> (tendencies, var0, situation) {</span>
+<span id="cb24-62"><a href="#cb24-62" aria-hidden="true" tabindex="-1"></a>    a <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">/</span>var0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> tendencies </span>
+<span id="cb24-63"><a href="#cb24-63" aria-hidden="true" tabindex="-1"></a>    b <span class="ot">&lt;-</span> (<span class="dv">1</span><span class="sc">/</span>var0 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> tendencies)</span>
+<span id="cb24-64"><a href="#cb24-64" aria-hidden="true" tabindex="-1"></a>    similarity <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fu">pbeta</span>(situation, a, b) <span class="sc">-</span> <span class="fl">0.5</span>)</span>
+<span id="cb24-65"><a href="#cb24-65" aria-hidden="true" tabindex="-1"></a>    similarity <span class="ot">&lt;-</span> (<span class="fl">0.5</span> <span class="sc">-</span> similarity) <span class="sc">*</span> <span class="dv">2</span></span>
+<span id="cb24-66"><a href="#cb24-66" aria-hidden="true" tabindex="-1"></a>    similarity</span>
+<span id="cb24-67"><a href="#cb24-67" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb24-68"><a href="#cb24-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-69"><a href="#cb24-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-70"><a href="#cb24-70" aria-hidden="true" tabindex="-1"></a>plot</span>
+<span id="cb24-71"><a href="#cb24-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-74"><a href="#cb24-74" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-75"><a href="#cb24-75" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.5</span>, <span class="at">var0 =</span> <span class="fl">0.04</span>, <span class="at">situation =</span> x)</span>
+<span id="cb24-76"><a href="#cb24-76" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x,y)</span>
+<span id="cb24-77"><a href="#cb24-77" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-78"><a href="#cb24-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-79"><a href="#cb24-79" aria-hidden="true" tabindex="-1"></a>This is working perfectly for symmetric distribution</span>
+<span id="cb24-80"><a href="#cb24-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-83"><a href="#cb24-83" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-84"><a href="#cb24-84" aria-hidden="true" tabindex="-1"></a><span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.5</span>, <span class="at">var0 =</span> <span class="fl">0.04</span>, <span class="at">situation =</span> <span class="fl">0.5</span>)</span>
+<span id="cb24-85"><a href="#cb24-85" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-86"><a href="#cb24-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-87"><a href="#cb24-87" aria-hidden="true" tabindex="-1"></a><span class="fu">### Problem</span></span>
+<span id="cb24-88"><a href="#cb24-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-89"><a href="#cb24-89" aria-hidden="true" tabindex="-1"></a>But it is not working for asymmetric distributions! So if the tendency is 0.3, it produces a deviation because the median and the mean are not equal</span>
+<span id="cb24-90"><a href="#cb24-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-93"><a href="#cb24-93" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-94"><a href="#cb24-94" aria-hidden="true" tabindex="-1"></a><span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.3</span>, <span class="at">var0 =</span> <span class="fl">0.04</span>, <span class="at">situation =</span> <span class="fl">0.3</span>)</span>
+<span id="cb24-95"><a href="#cb24-95" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-96"><a href="#cb24-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-97"><a href="#cb24-97" aria-hidden="true" tabindex="-1"></a><span class="fu">### Solution</span></span>
+<span id="cb24-98"><a href="#cb24-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-99"><a href="#cb24-99" aria-hidden="true" tabindex="-1"></a>The simplest way to address this problem seems to be to use only the central region of the Beta distribution. In this region, the Beta distribution is asymptotically similar to a normal distribution, so the skewness no longer plays a significant role.</span>
+<span id="cb24-100"><a href="#cb24-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-103"><a href="#cb24-103" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-104"><a href="#cb24-104" aria-hidden="true" tabindex="-1"></a>similarity <span class="ot">&lt;-</span> <span class="cf">function</span> (tendencies, var0, situation, <span class="at">scale =</span> <span class="dv">1000</span>) {</span>
+<span id="cb24-105"><a href="#cb24-105" aria-hidden="true" tabindex="-1"></a>    <span class="co"># scaling</span></span>
+<span id="cb24-106"><a href="#cb24-106" aria-hidden="true" tabindex="-1"></a>    ten_s <span class="ot">&lt;-</span> (tendencies <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> scale <span class="sc">+</span> <span class="fl">0.5</span></span>
+<span id="cb24-107"><a href="#cb24-107" aria-hidden="true" tabindex="-1"></a>    sit_s <span class="ot">&lt;-</span> (situation <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> scale <span class="sc">+</span> <span class="fl">0.5</span></span>
+<span id="cb24-108"><a href="#cb24-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-109"><a href="#cb24-109" aria-hidden="true" tabindex="-1"></a>    <span class="co"># precision has to by checked carfully</span></span>
+<span id="cb24-110"><a href="#cb24-110" aria-hidden="true" tabindex="-1"></a>    precision <span class="ot">&lt;-</span> (ten_s <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ten_s) <span class="sc">*</span> <span class="dv">2</span> <span class="sc">*</span> scale<span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>(var0 <span class="sc">*</span> tendencies <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> tendencies)) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb24-111"><a href="#cb24-111" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-112"><a href="#cb24-112" aria-hidden="true" tabindex="-1"></a>    a <span class="ot">&lt;-</span> precision <span class="sc">*</span> ten_s</span>
+<span id="cb24-113"><a href="#cb24-113" aria-hidden="true" tabindex="-1"></a>    b <span class="ot">&lt;-</span> precision <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ten_s)</span>
+<span id="cb24-114"><a href="#cb24-114" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-115"><a href="#cb24-115" aria-hidden="true" tabindex="-1"></a>    similarity <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="fu">pbeta</span>(sit_s, a, b) <span class="sc">-</span> <span class="fl">0.5</span>)</span>
+<span id="cb24-116"><a href="#cb24-116" aria-hidden="true" tabindex="-1"></a>    similarity <span class="ot">&lt;-</span> (<span class="fl">0.5</span> <span class="sc">-</span> similarity) <span class="sc">*</span> <span class="dv">2</span></span>
+<span id="cb24-117"><a href="#cb24-117" aria-hidden="true" tabindex="-1"></a>    similarity</span>
+<span id="cb24-118"><a href="#cb24-118" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb24-119"><a href="#cb24-119" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-120"><a href="#cb24-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-123"><a href="#cb24-123" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-124"><a href="#cb24-124" aria-hidden="true" tabindex="-1"></a><span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.5</span>, <span class="at">var0 =</span> <span class="fl">0.2</span><span class="sc">^</span><span class="dv">2</span>, <span class="at">situation =</span> <span class="fl">0.5</span>)</span>
+<span id="cb24-125"><a href="#cb24-125" aria-hidden="true" tabindex="-1"></a><span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.3</span>, <span class="at">var0 =</span> <span class="fl">0.2</span><span class="sc">^</span><span class="dv">2</span>, <span class="at">situation =</span> <span class="fl">0.3</span>)</span>
+<span id="cb24-126"><a href="#cb24-126" aria-hidden="true" tabindex="-1"></a><span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.1</span>, <span class="at">var0 =</span> <span class="fl">0.2</span><span class="sc">^</span><span class="dv">2</span>, <span class="at">situation =</span> <span class="fl">0.1</span>)</span>
+<span id="cb24-127"><a href="#cb24-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-128"><a href="#cb24-128" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">similarity</span>(<span class="at">tendencies =</span> <span class="fl">0.5</span>, <span class="at">var0 =</span> <span class="fl">0.2</span><span class="sc">^</span><span class="dv">2</span>, <span class="at">situation =</span> x)</span>
+<span id="cb24-129"><a href="#cb24-129" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x,y)</span>
+<span id="cb24-130"><a href="#cb24-130" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-131"><a href="#cb24-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-132"><a href="#cb24-132" aria-hidden="true" tabindex="-1"></a><span class="fu">## Affectiv reaction</span></span>
+<span id="cb24-133"><a href="#cb24-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-134"><a href="#cb24-134" aria-hidden="true" tabindex="-1"></a>For affective modulation, the normalized <span class="in">`dbeta`</span> function is used. Maximum positive affect occurs when the situation and tendency coincide (1). For affective coping, the variance of the curve is adjusted. With maximum proficiency and maximum resources, the variance is</span>
+<span id="cb24-135"><a href="#cb24-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-138"><a href="#cb24-138" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb24-139"><a href="#cb24-139" aria-hidden="true" tabindex="-1"></a>affect <span class="ot">&lt;-</span> <span class="cf">function</span> (situation,</span>
+<span id="cb24-140"><a href="#cb24-140" aria-hidden="true" tabindex="-1"></a>                    tendencies, </span>
+<span id="cb24-141"><a href="#cb24-141" aria-hidden="true" tabindex="-1"></a>                    var0, </span>
+<span id="cb24-142"><a href="#cb24-142" aria-hidden="true" tabindex="-1"></a>                    <span class="at">proficiency =</span> <span class="dv">0</span>,</span>
+<span id="cb24-143"><a href="#cb24-143" aria-hidden="true" tabindex="-1"></a>                    <span class="at">resources =</span> <span class="dv">0</span>,</span>
+<span id="cb24-144"><a href="#cb24-144" aria-hidden="true" tabindex="-1"></a>                    <span class="at">scale =</span> <span class="dv">1000</span>) {</span>
+<span id="cb24-145"><a href="#cb24-145" aria-hidden="true" tabindex="-1"></a>    <span class="co"># scaling</span></span>
+<span id="cb24-146"><a href="#cb24-146" aria-hidden="true" tabindex="-1"></a>    ten_s <span class="ot">&lt;-</span> (tendencies <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> scale <span class="sc">+</span> <span class="fl">0.5</span></span>
+<span id="cb24-147"><a href="#cb24-147" aria-hidden="true" tabindex="-1"></a>    sit_s <span class="ot">&lt;-</span> (situation <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">/</span> scale <span class="sc">+</span> <span class="fl">0.5</span></span>
+<span id="cb24-148"><a href="#cb24-148" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-149"><a href="#cb24-149" aria-hidden="true" tabindex="-1"></a>    max_coping <span class="ot">&lt;-</span> <span class="fu">pmin</span>(var0, <span class="dv">1</span> <span class="sc">-</span> var0)</span>
+<span id="cb24-150"><a href="#cb24-150" aria-hidden="true" tabindex="-1"></a>    var_sit <span class="ot">&lt;-</span> var0 <span class="sc">+</span> max_coping <span class="sc">*</span> proficiency <span class="sc">*</span> resources</span>
+<span id="cb24-151"><a href="#cb24-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-152"><a href="#cb24-152" aria-hidden="true" tabindex="-1"></a>    <span class="co"># precision has to by checked carfully</span></span>
+<span id="cb24-153"><a href="#cb24-153" aria-hidden="true" tabindex="-1"></a>    precision <span class="ot">&lt;-</span> (ten_s <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ten_s) <span class="sc">*</span> <span class="dv">2</span> <span class="sc">*</span> scale<span class="sc">^</span><span class="dv">2</span>)<span class="sc">/</span>(var_sit <span class="sc">*</span> tendencies <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> tendencies)) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb24-154"><a href="#cb24-154" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-155"><a href="#cb24-155" aria-hidden="true" tabindex="-1"></a>    a <span class="ot">&lt;-</span> precision <span class="sc">*</span> ten_s</span>
+<span id="cb24-156"><a href="#cb24-156" aria-hidden="true" tabindex="-1"></a>    b <span class="ot">&lt;-</span> precision <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> ten_s)</span>
+<span id="cb24-157"><a href="#cb24-157" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-158"><a href="#cb24-158" aria-hidden="true" tabindex="-1"></a>    affect <span class="ot">&lt;-</span> <span class="fu">dbeta</span>(sit_s, a, b)</span>
+<span id="cb24-159"><a href="#cb24-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-160"><a href="#cb24-160" aria-hidden="true" tabindex="-1"></a>    <span class="co"># normalizing</span></span>
+<span id="cb24-161"><a href="#cb24-161" aria-hidden="true" tabindex="-1"></a>    modus <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="fu">pmin</span>((a <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> (a <span class="sc">+</span> b <span class="sc">-</span> <span class="dv">2</span>), <span class="dv">1</span>), <span class="dv">0</span>)</span>
+<span id="cb24-162"><a href="#cb24-162" aria-hidden="true" tabindex="-1"></a>    affect <span class="ot">&lt;-</span> affect <span class="sc">/</span> <span class="fu">dbeta</span>(modus, a, b)</span>
+<span id="cb24-163"><a href="#cb24-163" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb24-164"><a href="#cb24-164" aria-hidden="true" tabindex="-1"></a>    affect</span>
+<span id="cb24-165"><a href="#cb24-165" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb24-166"><a href="#cb24-166" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-167"><a href="#cb24-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-168"><a href="#cb24-168" aria-hidden="true" tabindex="-1"></a>**Plot for a single agent** with tendency 0.5 and variation 0.1 at different proficiency and resource levels:</span>
+<span id="cb24-169"><a href="#cb24-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-170"><a href="#cb24-170" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Red:** immediate affective reactions without modulation.</span>
+<span id="cb24-171"><a href="#cb24-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-172"><a href="#cb24-172" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Green:** modulation with 0.5 proficiency and 0.5 resources.</span>
+<span id="cb24-173"><a href="#cb24-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-174"><a href="#cb24-174" aria-hidden="true" tabindex="-1"></a><span class="ss">-   </span>**Blue:** maximum modulation with 1 proficiency and 1 resources.</span>
+<span id="cb24-175"><a href="#cb24-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-176"><a href="#cb24-176" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo=FALSE}</span></span>
+<span id="cb24-177"><a href="#cb24-177" aria-hidden="true" tabindex="-1"></a><span class="in">x &lt;- seq(0,1,0.0001)</span></span>
+<span id="cb24-178"><a href="#cb24-178" aria-hidden="true" tabindex="-1"></a><span class="in">len &lt;- length(x)</span></span>
+<span id="cb24-179"><a href="#cb24-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-180"><a href="#cb24-180" aria-hidden="true" tabindex="-1"></a><span class="in">df &lt;- data.frame(situation = rep(x, 3),</span></span>
+<span id="cb24-181"><a href="#cb24-181" aria-hidden="true" tabindex="-1"></a><span class="in">                 tendencies = rep(0.5,len*3),</span></span>
+<span id="cb24-182"><a href="#cb24-182" aria-hidden="true" tabindex="-1"></a><span class="in">                 var0 = rep(0.1,len*3),</span></span>
+<span id="cb24-183"><a href="#cb24-183" aria-hidden="true" tabindex="-1"></a><span class="in">                 proficiency = rep(c(0, 0.5, 1), each=len),</span></span>
+<span id="cb24-184"><a href="#cb24-184" aria-hidden="true" tabindex="-1"></a><span class="in">                 resources = rep(c(0, 0.5, 1), each=len))</span></span>
+<span id="cb24-185"><a href="#cb24-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-186"><a href="#cb24-186" aria-hidden="true" tabindex="-1"></a><span class="in">df$affect &lt;- affect(</span></span>
+<span id="cb24-187"><a href="#cb24-187" aria-hidden="true" tabindex="-1"></a><span class="in">  situation = df$situation,</span></span>
+<span id="cb24-188"><a href="#cb24-188" aria-hidden="true" tabindex="-1"></a><span class="in">  tendencies = df$tendencies,</span></span>
+<span id="cb24-189"><a href="#cb24-189" aria-hidden="true" tabindex="-1"></a><span class="in">  var0 = df$var0,</span></span>
+<span id="cb24-190"><a href="#cb24-190" aria-hidden="true" tabindex="-1"></a><span class="in">  proficiency = df$proficiency,</span></span>
+<span id="cb24-191"><a href="#cb24-191" aria-hidden="true" tabindex="-1"></a><span class="in">  resources = df$resources</span></span>
+<span id="cb24-192"><a href="#cb24-192" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb24-193"><a href="#cb24-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-194"><a href="#cb24-194" aria-hidden="true" tabindex="-1"></a><span class="in"># Plotten</span></span>
+<span id="cb24-195"><a href="#cb24-195" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(df, aes(x = situation, y = affect, color = factor(resources), linetype = factor(proficiency))) +</span></span>
+<span id="cb24-196"><a href="#cb24-196" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(linewidth = 1) +</span></span>
+<span id="cb24-197"><a href="#cb24-197" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_minimal() +</span></span>
+<span id="cb24-198"><a href="#cb24-198" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
+<span id="cb24-199"><a href="#cb24-199" aria-hidden="true" tabindex="-1"></a><span class="in">      title = "Affect modulated acc. resources and proficiency",</span></span>
+<span id="cb24-200"><a href="#cb24-200" aria-hidden="true" tabindex="-1"></a><span class="in">      x = "Dimension",</span></span>
+<span id="cb24-201"><a href="#cb24-201" aria-hidden="true" tabindex="-1"></a><span class="in">      y = "Positiv Affect",</span></span>
+<span id="cb24-202"><a href="#cb24-202" aria-hidden="true" tabindex="-1"></a><span class="in">      color = "Resources",</span></span>
+<span id="cb24-203"><a href="#cb24-203" aria-hidden="true" tabindex="-1"></a><span class="in">      linetype = "Proficiency"</span></span>
+<span id="cb24-204"><a href="#cb24-204" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb24-205"><a href="#cb24-205" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb24-206"><a href="#cb24-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-207"><a href="#cb24-207" aria-hidden="true" tabindex="-1"></a><span class="fu">## Situation Selection</span></span>
+<span id="cb24-208"><a href="#cb24-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-209"><a href="#cb24-209" aria-hidden="true" tabindex="-1"></a>Situation selection is performed, as in the master program, by **weighting and summing three components**.</span>
 </code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
