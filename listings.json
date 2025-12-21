@@ -1,9 +1,15 @@
 [
   {
-    "listing": "/Functions.html",
+    "listing": "/Sketchbooks.html",
     "items": [
-      "/Functions/Mood.html",
-      "/Functions/Personality.html"
+      "/Sketchbooks/Mood.html",
+      "/Sketchbooks/Personality.html"
+    ]
+  },
+  {
+    "listing": "/Personality.html",
+    "items": [
+      "/Personality/Features.html"
     ]
   }
 ]
