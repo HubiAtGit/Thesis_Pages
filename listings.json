@@ -2,6 +2,7 @@
   {
     "listing": "/Sketchbooks.html",
     "items": [
+      "/Sketchbooks/Experiences_unif.html",
       "/Sketchbooks/Mood.html",
       "/Sketchbooks/Personality.html"
     ]
@@ -9,6 +10,9 @@
   {
     "listing": "/Personality.html",
     "items": [
+      "/Personality/Aggregating_FaT.html",
+      "/Personality/Cognitive_Bias.html",
+      "/Personality/Experiences.html",
       "/Personality/Features.html"
     ]
   }
