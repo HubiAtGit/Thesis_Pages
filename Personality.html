@@ -673,9 +673,15 @@ window.Quarto = {
 </ul>
 <p>A weighting parameter determines the influence of these two distributions. In PersChange, this corresponds most closely to the factor of <strong>cognitive resources</strong>. When the weighting is 0, affect is determined entirely by the real self-concept, when the weighting is 1, affect is determined entirely by the ideal self-concept. This weighting can be interpreted such that, in situations requiring rapid decisions, behaviour will align more strongly with the real self-concept, whereas in situations with sufficient cognitive resources, individuals may prefer behaviour consistent with their ideal self-concept.</p>
 <p>A further modulation concerns <strong>affective coping abilities</strong>. These operate on the variance of the real self-concept distribution, effectively broadening it and thereby increasing the probability of positive affect when a situation deviates from the central tendency. Thus, affect computed from the real self-concept can be understood as a purely reactive affective response, whereas the affect computed from the coping-modulated real self-concept reflects the regulated affective response, after affect regulation processes have been applied. &gt; <a href="./Personality/Affektive_Evaluation.html">read more</a></p>
+<p>Accordingly, in situations in which cognitive resources are limited, affect is computed primarily on the basis of the real self-concept.</p>
+<p><img src="img/Affektive_Evaluation_low_Res.png" class="img-fluid"></p>
+<p>In contrast, in situations with ample cognitive resources, affect depends more strongly on the ideal self-concept.</p>
+<p><img src="img/Affektive_Evaluation_high_Res.png" class="img-fluid"></p>
 </section>
 <section id="behavioural-decision" class="level2">
 <h2 class="anchored" data-anchor-id="behavioural-decision">Behavioural Decision</h2>
+<p>At present, this aspect remains insufficiently specified and requires further exploration. As a first, simplified approach, behavioural decisions are based on the evaluated affect aggregated across all involved features. If this value exceeds the threshold (<em>1−aff_cop)</em> , the behaviour is assumed to be enacted. If it falls below this threshold, the behaviour is not enacted.</p>
+<p>This formulation implies that individuals with higher affective coping abilities are more likely to select or engage in situations that do not necessarily promise high levels of positive affect.</p>
 </section>
 </section>
 <section id="simulation-processes" class="level1">
@@ -746,7 +752,7 @@ window.Quarto = {
 </tr>
 </thead>
 <tbody class="list">
-<tr data-index="0" data-listing-date-sort="1767355650000" data-listing-file-modified-sort="1767355650311" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1986" data-listing-title-sort="Affektive Evaluation" data-listing-filename-sort="Affektive_Evaluation.qmd">
+<tr data-index="0" data-listing-date-sort="1767365836000" data-listing-file-modified-sort="1767365836238" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2055" data-listing-title-sort="Affektive Evaluation" data-listing-filename-sort="Affektive_Evaluation.qmd">
 <td>
 <a href="./Personality/Affektive_Evaluation.html" class="title listing-title">Affektive Evaluation</a>
 </td>
@@ -1485,23 +1491,33 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>A further modulation concerns **affective coping abilities**. These operate on the variance of the real self-concept distribution, effectively broadening it and thereby increasing the probability of positive affect when a situation deviates from the central tendency. Thus, affect computed from the real self-concept can be understood as a purely reactive affective response, whereas the affect computed from the coping-modulated real self-concept reflects the regulated affective response, after affect regulation processes have been applied. <span class="sc">\&gt;</span> <span class="co">[</span><span class="ot">read more</span><span class="co">](/Personality/Affektive_Evaluation.qmd)</span></span>
 <span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a><span class="al">![](img/Affektive_Evaluation.png)</span></span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>Accordingly, in situations in which cognitive resources are limited, affect is computed primarily on the basis of the real self-concept.</span>
 <span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a><span class="fu">## Behavioural Decision</span></span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a><span class="al">![](img/Affektive_Evaluation_low_Res.png)</span></span>
 <span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a><span class="fu"># Simulation Processes</span></span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>In contrast, in situations with ample cognitive resources, affect depends more strongly on the ideal self-concept.</span>
 <span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a><span class="fu">## Situation Selection</span></span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a><span class="al">![](img/Affektive_Evaluation_high_Res.png)</span></span>
 <span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a><span class="fu">## Intervention Mechanisms</span></span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a><span class="fu">## Behavioural Decision</span></span>
 <span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a><span class="fu">## Memory: Habituation and Forgetting</span></span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>At present, this aspect remains insufficiently specified and requires further exploration. As a first, simplified approach, behavioural decisions are based on the evaluated affect aggregated across all involved features. If this value exceeds the threshold (*1−aff_cop)* , the behaviour is assumed to be enacted. If it falls below this threshold, the behaviour is not enacted.</span>
 <span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a><span class="fu"># Agent Parameters</span></span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>This formulation implies that individuals with higher affective coping abilities are more likely to select or engage in situations that do not necessarily promise high levels of positive affect.</span>
 <span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a><span class="fu">## Updating</span></span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a><span class="fu"># Simulation Processes</span></span>
 <span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a><span class="fu"># Contents</span></span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a><span class="fu">## Situation Selection</span></span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a><span class="fu">## Intervention Mechanisms</span></span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a><span class="fu">## Memory: Habituation and Forgetting</span></span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a><span class="fu"># Agent Parameters</span></span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a><span class="fu">## Updating</span></span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a><span class="fu"># Contents</span></span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
