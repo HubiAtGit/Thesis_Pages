@@ -266,6 +266,34 @@
     "text": "Task\nDoc/Link\n\n\n\n\n31.01.2026\nComplete the conceptual outline for the section “Personality as a distribution” (R)\nPersonality.qmd\n\n\n28.02.2026\nIntegrate the distribution-based approach into PersChange (Python)\n\n\n\n31.03.2026\nConduct initial simulations with a deliberately constrained parameter range\n\n\n\n-&gt;\nDerive hypotheses relevant to the CHILL project from preliminary findings\n\n\n\n30.04.2026\nBegin documentation for the Master’s thesis and the thesis presentation\n\n\n\n??.??.2026\nMaster’s thesis presentation (date to be arranged with W. Bleidorn)\n\n\n\n??.??.2026\nMaster’s examination (date to be arranged with W. Bleidorn)\n\n\n\n30.09.2026\nSubmit draft version of the thesis"
   },
   {
+    "objectID": "Personality/Affektive_Evaluation.html",
+    "href": "Personality/Affektive_Evaluation.html",
+    "title": "Affektive Evaluation",
+    "section": "",
+    "text": "cog_bias_m &lt;- 0.2 # mean shift\ncog_bias_v &lt;- 1.2 # factor for pvar\n\n\nThe cognitive bias can either be defined a priori or dynamically updated throughout the simulation as a function of the accumulated experiences.\n\nobj_mean &lt;- 0.4\nobj_pvar &lt;- 0.4\ncog_mean &lt;- 0.6\ncog_pvar &lt;- 0.5\n\nThese given curve parameters define the cognitive bias.\n\ncog_bias_m &lt;- obj_mean - cog_mean\ncog_bias_m\n\n[1] -0.2\n\ncog_bias_v &lt;- obj_pvar / cog_pvar\ncog_bias_v\n\n[1] 0.8\n\n\n\n\n\n\n\n\n\n\n\n\nplot_cog_bias(0.45,\n              obj_mean, obj_pvar, \n              cog_mean, cog_pvar, \n              title = \"Experience Curves with path for objektive Feature(x=0.45)\", \n              save = \"Cognitive_Bias\")"
+  },
+  {
+    "objectID": "Personality/Affektive_Evaluation.html#definitions",
+    "href": "Personality/Affektive_Evaluation.html#definitions",
+    "title": "Affektive Evaluation",
+    "section": "",
+    "text": "cog_bias_m &lt;- 0.2 # mean shift\ncog_bias_v &lt;- 1.2 # factor for pvar"
+  },
+  {
+    "objectID": "Personality/Affektive_Evaluation.html#updating-cognitive-bias",
+    "href": "Personality/Affektive_Evaluation.html#updating-cognitive-bias",
+    "title": "Affektive Evaluation",
+    "section": "",
+    "text": "The cognitive bias can either be defined a priori or dynamically updated throughout the simulation as a function of the accumulated experiences.\n\nobj_mean &lt;- 0.4\nobj_pvar &lt;- 0.4\ncog_mean &lt;- 0.6\ncog_pvar &lt;- 0.5\n\nThese given curve parameters define the cognitive bias.\n\ncog_bias_m &lt;- obj_mean - cog_mean\ncog_bias_m\n\n[1] -0.2\n\ncog_bias_v &lt;- obj_pvar / cog_pvar\ncog_bias_v\n\n[1] 0.8"
+  },
+  {
+    "objectID": "Personality/Affektive_Evaluation.html#visualisation",
+    "href": "Personality/Affektive_Evaluation.html#visualisation",
+    "title": "Affektive Evaluation",
+    "section": "",
+    "text": "plot_cog_bias(0.45,\n              obj_mean, obj_pvar, \n              cog_mean, cog_pvar, \n              title = \"Experience Curves with path for objektive Feature(x=0.45)\", \n              save = \"Cognitive_Bias\")"
+  },
+  {
     "objectID": "Personality/Cognitive_Bias.html",
     "href": "Personality/Cognitive_Bias.html",
     "title": "Cognitive Bias",
