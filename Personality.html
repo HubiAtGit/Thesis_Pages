@@ -237,7 +237,7 @@ window.Quarto = {
   <li><a href="#link-functions" id="toc-link-functions" class="nav-link" data-scroll-target="#link-functions">Link Functions</a>
   <ul class="collapse">
   <li><a href="#cog_bias" id="toc-cog_bias" class="nav-link" data-scroll-target="#cog_bias">Cognitive Bias</a></li>
-  <li><a href="#affektive-evaluation" id="toc-affektive-evaluation" class="nav-link" data-scroll-target="#affektive-evaluation">Affektive Evaluation</a></li>
+  <li><a href="#aff_eval" id="toc-aff_eval" class="nav-link" data-scroll-target="#aff_eval">Affektive Evaluation</a></li>
   <li><a href="#behavioural-decision" id="toc-behavioural-decision" class="nav-link" data-scroll-target="#behavioural-decision">Behavioural Decision</a></li>
   </ul></li>
   <li><a href="#simulation-processes" id="toc-simulation-processes" class="nav-link" data-scroll-target="#simulation-processes">Simulation Processes</a>
@@ -664,15 +664,15 @@ window.Quarto = {
 <p><img src="img/Cognitive_Bias.png" class="img-fluid"></p>
 <p>Within the simulation, additional possibilities will be available to manipulate the computed cognitive interpretations. These manipulations will be described in more detail later in the section on interventions. Owing to the update function, such interventions are expected to lead to long-term adjustments in cognitive interpretation.</p>
 </section>
-<section id="affektive-evaluation" class="level2">
-<h2 class="anchored" data-anchor-id="affektive-evaluation">Affektive Evaluation</h2>
+<section id="aff_eval" class="level2">
+<h2 class="anchored" data-anchor-id="aff_eval">Affektive Evaluation</h2>
 <p>This mechanism represents the core of the simulation. As mentioned earlier, affect is determined by the self-concept, or more precisely, the probability of experiencing positive affect. The model assumes that there are two types of self-concept.</p>
 <ul>
 <li><p>The first, referred to as the <strong>real self-concept</strong>, is derived from actual experiences that were truly enacted. At the technical level, only experiences with a behavioural value of 1 are included in its computation.</p></li>
 <li><p>The second, termed the <strong>ideal self-concept</strong>, is based on experiences that were only imagined or reflect desired outcomes. Technically, this is computed from experiences with a behavioural value of 0.</p></li>
 </ul>
 <p>A weighting parameter determines the influence of these two distributions. In PersChange, this corresponds most closely to the factor of <strong>cognitive resources</strong>. When the weighting is 0, affect is determined entirely by the real self-concept, when the weighting is 1, affect is determined entirely by the ideal self-concept. This weighting can be interpreted such that, in situations requiring rapid decisions, behaviour will align more strongly with the real self-concept, whereas in situations with sufficient cognitive resources, individuals may prefer behaviour consistent with their ideal self-concept.</p>
-<p>A further modulation concerns <strong>affective coping abilities</strong>. These operate on the variance of the real self-concept distribution, effectively broadening it and thereby increasing the probability of positive affect when a situation deviates from the central tendency. Thus, affect computed from the real self-concept can be understood as a purely reactive affective response, whereas the affect computed from the coping-modulated real self-concept reflects the regulated affective response, after affect regulation processes have been applied.</p>
+<p>A further modulation concerns <strong>affective coping abilities</strong>. These operate on the variance of the real self-concept distribution, effectively broadening it and thereby increasing the probability of positive affect when a situation deviates from the central tendency. Thus, affect computed from the real self-concept can be understood as a purely reactive affective response, whereas the affect computed from the coping-modulated real self-concept reflects the regulated affective response, after affect regulation processes have been applied. &gt; <a href="./Personality/Affektive_Evaluation.html">read more</a></p>
 </section>
 <section id="behavioural-decision" class="level2">
 <h2 class="anchored" data-anchor-id="behavioural-decision">Behavioural Decision</h2>
@@ -746,7 +746,7 @@ window.Quarto = {
 </tr>
 </thead>
 <tbody class="list">
-<tr data-index="0" data-listing-date-sort="1767340229000" data-listing-file-modified-sort="1767340229179" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1625" data-listing-title-sort="Affektive Evaluation" data-listing-filename-sort="Affektive_Evaluation.qmd">
+<tr data-index="0" data-listing-date-sort="1767355650000" data-listing-file-modified-sort="1767355650311" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1986" data-listing-title-sort="Affektive Evaluation" data-listing-filename-sort="Affektive_Evaluation.qmd">
 <td>
 <a href="./Personality/Affektive_Evaluation.html" class="title listing-title">Affektive Evaluation</a>
 </td>
@@ -1473,7 +1473,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>Within the simulation, additional possibilities will be available to manipulate the computed cognitive interpretations. These manipulations will be described in more detail later in the section on interventions. Owing to the update function, such interventions are expected to lead to long-term adjustments in cognitive interpretation.</span>
 <span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a><span class="fu">## Affektive Evaluation</span></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a><span class="fu">## Affektive Evaluation {#aff_eval}</span></span>
 <span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>This mechanism represents the core of the simulation. As mentioned earlier, affect is determined by the self-concept, or more precisely, the probability of experiencing positive affect. The model assumes that there are two types of self-concept.</span>
 <span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a></span>
@@ -1483,7 +1483,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>A weighting parameter determines the influence of these two distributions. In PersChange, this corresponds most closely to the factor of **cognitive resources**. When the weighting is 0, affect is determined entirely by the real self-concept, when the weighting is 1, affect is determined entirely by the ideal self-concept. This weighting can be interpreted such that, in situations requiring rapid decisions, behaviour will align more strongly with the real self-concept, whereas in situations with sufficient cognitive resources, individuals may prefer behaviour consistent with their ideal self-concept.</span>
 <span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>A further modulation concerns **affective coping abilities**. These operate on the variance of the real self-concept distribution, effectively broadening it and thereby increasing the probability of positive affect when a situation deviates from the central tendency. Thus, affect computed from the real self-concept can be understood as a purely reactive affective response, whereas the affect computed from the coping-modulated real self-concept reflects the regulated affective response, after affect regulation processes have been applied.</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>A further modulation concerns **affective coping abilities**. These operate on the variance of the real self-concept distribution, effectively broadening it and thereby increasing the probability of positive affect when a situation deviates from the central tendency. Thus, affect computed from the real self-concept can be understood as a purely reactive affective response, whereas the affect computed from the coping-modulated real self-concept reflects the regulated affective response, after affect regulation processes have been applied. <span class="sc">\&gt;</span> <span class="co">[</span><span class="ot">read more</span><span class="co">](/Personality/Affektive_Evaluation.qmd)</span></span>
 <span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a><span class="fu">## Behavioural Decision</span></span>
 <span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a></span>
