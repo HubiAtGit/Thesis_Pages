@@ -236,15 +236,21 @@ window.Quarto = {
   <li><a href="#experiences" id="toc-experiences" class="nav-link" data-scroll-target="#experiences">Experiences</a></li>
   <li><a href="#link-functions" id="toc-link-functions" class="nav-link" data-scroll-target="#link-functions">Link Functions</a>
   <ul class="collapse">
-  <li><a href="#cog_bias" id="toc-cog_bias" class="nav-link" data-scroll-target="#cog_bias">Cognitive Bias</a></li>
+  <li><a href="#cog_bias" id="toc-cog_bias" class="nav-link" data-scroll-target="#cog_bias">Cognitive Evaluation</a></li>
   <li><a href="#aff_eval" id="toc-aff_eval" class="nav-link" data-scroll-target="#aff_eval">Affektive Evaluation</a></li>
-  <li><a href="#behavioural-decision" id="toc-behavioural-decision" class="nav-link" data-scroll-target="#behavioural-decision">Behavioural Decision</a></li>
+  <li><a href="#beh_prob" id="toc-beh_prob" class="nav-link" data-scroll-target="#beh_prob">Behaviour Probability Evaluation</a></li>
+  <li><a href="#experiences-evaluation" id="toc-experiences-evaluation" class="nav-link" data-scroll-target="#experiences-evaluation">Experiences Evaluation</a></li>
+  <li><a href="#situation-preference-evaluation" id="toc-situation-preference-evaluation" class="nav-link" data-scroll-target="#situation-preference-evaluation">Situation Preference Evaluation</a>
+  <ul class="collapse">
+  <li><a href="#dependence-on-evaluated-affect" id="toc-dependence-on-evaluated-affect" class="nav-link" data-scroll-target="#dependence-on-evaluated-affect">Dependence on Evaluated Affect</a></li>
+  <li><a href="#dependence-on-commitment" id="toc-dependence-on-commitment" class="nav-link" data-scroll-target="#dependence-on-commitment">Dependence on Commitment</a></li>
+  <li><a href="#combination-of-approaches" id="toc-combination-of-approaches" class="nav-link" data-scroll-target="#combination-of-approaches">Combination of Approaches</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#simulation-processes" id="toc-simulation-processes" class="nav-link" data-scroll-target="#simulation-processes">Simulation Processes</a>
   <ul class="collapse">
   <li><a href="#situation-selection" id="toc-situation-selection" class="nav-link" data-scroll-target="#situation-selection">Situation Selection</a></li>
   <li><a href="#intervention-mechanisms" id="toc-intervention-mechanisms" class="nav-link" data-scroll-target="#intervention-mechanisms">Intervention Mechanisms</a></li>
-  <li><a href="#memory-habituation-and-forgetting" id="toc-memory-habituation-and-forgetting" class="nav-link" data-scroll-target="#memory-habituation-and-forgetting">Memory: Habituation and Forgetting</a></li>
   </ul></li>
   <li><a href="#agent-parameters" id="toc-agent-parameters" class="nav-link" data-scroll-target="#agent-parameters">Agent Parameters</a>
   <ul class="collapse">
@@ -276,7 +282,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">02.01.2026</p>
+      <p class="date">05.01.2026</p>
     </div>
   </div>
   
@@ -659,8 +665,8 @@ window.Quarto = {
 <h1>Link Functions</h1>
 <p>Ultimately, the simulation is intended to operate with only two inputs. The first is a characterisation of the agent, such as the self-concept described above. The second is a sequence of situations, each defined by objective feature expressions. To enable this, <em>link functions</em> are required that transform the given parameters into the quantities needed for the simulation. These link functions are outlined in the following section.</p>
 <section id="cog_bias" class="level2">
-<h2 class="anchored" data-anchor-id="cog_bias">Cognitive Bias</h2>
-<p>First, a function is required that transforms an objectively experienced feature expression into a cognitively interpreted feature expression. This transformation is based on the agent’s characterisation, specifically the cognitive bias. To achieve this, the cumulative probability is used. That is, the cumulative probability is computed on the curve of objectively experienced feature expressions. The cognitively interpreted expression is then chosen such that it yields the same cumulative probability on the curve of subjectively experienced feature expressions. In this way, the cognitive bias can be defined as the difference between the curve parameters, expressed as a shift in the mean and a scaling factor for <em>pvar</em>. &gt; <a href="./Personality/Cognitive_Bias.html">read more</a></p>
+<h2 class="anchored" data-anchor-id="cog_bias">Cognitive Evaluation</h2>
+<p>First, a function is required that transforms an objectively experienced feature expression into a cognitively interpreted feature expression. This transformation is based on the agent’s characterisation, specifically the <strong>cognitive bias</strong>. To achieve this, the cumulative probability is used. That is, the cumulative probability is computed on the curve of objectively experienced feature expressions. The cognitively interpreted expression is then chosen such that it yields the same cumulative probability on the curve of subjectively experienced feature expressions. In this way, the cognitive bias can be defined as the difference between the curve parameters, expressed as a shift in the mean and a scaling factor for <em>pvar</em>. &gt; <a href="./Personality/Cognitive_Bias.html">read more</a></p>
 <p><img src="img/Cognitive_Bias.png" class="img-fluid"></p>
 <p>Within the simulation, additional possibilities will be available to manipulate the computed cognitive interpretations. These manipulations will be described in more detail later in the section on interventions. Owing to the update function, such interventions are expected to lead to long-term adjustments in cognitive interpretation.</p>
 </section>
@@ -673,15 +679,38 @@ window.Quarto = {
 </ul>
 <p>A weighting parameter determines the influence of these two distributions. In PersChange, this corresponds most closely to the factor of <strong>cognitive resources</strong>. When the weighting is 0, affect is determined entirely by the real self-concept, when the weighting is 1, affect is determined entirely by the ideal self-concept. This weighting can be interpreted such that, in situations requiring rapid decisions, behaviour will align more strongly with the real self-concept, whereas in situations with sufficient cognitive resources, individuals may prefer behaviour consistent with their ideal self-concept.</p>
 <p>A further modulation concerns <strong>affective coping abilities</strong>. These operate on the variance of the real self-concept distribution, effectively broadening it and thereby increasing the probability of positive affect when a situation deviates from the central tendency. Thus, affect computed from the real self-concept can be understood as a purely reactive affective response, whereas the affect computed from the coping-modulated real self-concept reflects the regulated affective response, after affect regulation processes have been applied. &gt; <a href="./Personality/Affektive_Evaluation.html">read more</a></p>
-<p>Accordingly, in situations in which cognitive resources are limited, affect is computed primarily on the basis of the real self-concept.</p>
+<p>Accordingly, in situations in which cognitive resources are limited, affect is evaluated primarily on the basis of the real self-concept.</p>
 <p><img src="img/Affektive_Evaluation_low_Res.png" class="img-fluid"></p>
-<p>In contrast, in situations with ample cognitive resources, affect depends more strongly on the ideal self-concept.</p>
+<p>In contrast, in situations with higher cognitive resources, affect depends more strongly on the ideal self-concept.</p>
 <p><img src="img/Affektive_Evaluation_high_Res.png" class="img-fluid"></p>
 </section>
-<section id="behavioural-decision" class="level2">
-<h2 class="anchored" data-anchor-id="behavioural-decision">Behavioural Decision</h2>
-<p>At present, this aspect remains insufficiently specified and requires further exploration. As a first, simplified approach, behavioural decisions are based on the evaluated affect aggregated across all involved features. If this value exceeds the threshold (<em>1−aff_cop)</em> , the behaviour is assumed to be enacted. If it falls below this threshold, the behaviour is not enacted.</p>
-<p>This formulation implies that individuals with higher affective coping abilities are more likely to select or engage in situations that do not necessarily promise high levels of positive affect.</p>
+<section id="beh_prob" class="level2">
+<h2 class="anchored" data-anchor-id="beh_prob">Behaviour Probability Evaluation</h2>
+<p>Conceptually, behavioural probability is similar to the real self-concept. However, affective evaluations are not considered in this case. Instead, the probability is defined as the ratio between the frequency with which a given cognitive interpretation has led to actual behavioural enactment and the total frequency with which this cognitive interpretation has occurred in the past. &gt; <a href="./Personality/Affektive_Evaluation.html">read more</a></p>
+<p><img src="img/Behaviour_Bias.png" class="img-fluid"></p>
+</section>
+<section id="experiences-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="experiences-evaluation">Experiences Evaluation</h2>
+<p>So far it has been described how agent specific parameters such as cognitive bias self concept and behavioural probability can be inferred from accumulated experiences. By continuously adding new experiences this process captures the concept of <strong>habituation</strong> in which parameters are gradually adjusted to reflect new experiences. It is conceivable that human cognition operates in a similar manner aggregating experiences into a construct referred to here as the self concept. In this sense experiences may continue to influence the self even when the individual can no longer recall the specific events that gave rise to them.</p>
+<p>At the same time it appears essential that specific experiences can be <strong>forgotten</strong> or at least re evaluated through targeted interventions. To account for this an accessibility factor is introduced as mentioned earlier. This factor is incorporated as an additional weighting term in the computation of all agent parameters. A gradual reduction of accessibility over time allows the simulation of forgetting curves whereas an increase in accessibility enables the modelling of renewed cognitive engagement with past experiences such as rumination or deliberate reappraisal.</p>
+</section>
+<section id="situation-preference-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="situation-preference-evaluation">Situation Preference Evaluation</h2>
+<p>At present, this aspect remains insufficiently specified and requires further exploration.</p>
+<section id="dependence-on-evaluated-affect" class="level3">
+<h3 class="anchored" data-anchor-id="dependence-on-evaluated-affect">Dependence on Evaluated Affect</h3>
+<p>As a first, simplified approach, behavioural decisions are based on the evaluated affect aggregated across all involved features. If this value exceeds the threshold (<em>1−aff_cop)</em> , the behaviour is assumed to be enacted. If it falls below this threshold, the behaviour is not enacted.This formulation implies that individuals with higher affective coping abilities are more likely to select or engage in situations that do not necessarily promise high levels of positive affect.</p>
+<p>However, this decision rule also entails a foreseeable consequence. Over time, the distribution of the real self-concept may become increasingly narrow, as only experiences associated with already highly preferred situations are added. This effect could pose challenges for the simulations. At the same time, it is conceivable that this represents a natural developmental process in which individuals increasingly engage only in activities aligned with their preferences. Such a mechanism may offer a potential explanation for the tendency towards centrality of personality traits in later adulthood, when external constraints decrease and individuals gain greater freedom in their choices.</p>
+</section>
+<section id="dependence-on-commitment" class="level3">
+<h3 class="anchored" data-anchor-id="dependence-on-commitment">Dependence on Commitment</h3>
+<p>In the PersChange simulation, a commitment parameter describes the degree to which an agent is committed to a given situation. This parameter allows behavioural enactment or situation selection to be influenced by situational demands rather than individual preference alone. Although this mechanism may initially appear less intuitive, it captures the fact that individuals often engage in behaviours that do not correspond to their preferences.</p>
+<p>A prominent example is the occupational context, where individuals may generally prefer their profession but nonetheless encounter tasks or situations that are experienced as aversive yet are performed due to external obligations. Under this mechanism, the real self-concept should remains stable as long as commitments remains stable.</p>
+</section>
+<section id="combination-of-approaches" class="level3">
+<h3 class="anchored" data-anchor-id="combination-of-approaches">Combination of Approaches</h3>
+<p>As both mechanisms described above appear psychologically plausible, it seems advisable to initially implement a combination of the two approaches. This allows simulations to explore scenarios in which either preference-based affective evaluation or situational commitment dominates behavioural decisions, as well as intermediate cases reflecting their interaction.</p>
+</section>
 </section>
 </section>
 <section id="simulation-processes" class="level1">
@@ -691,9 +720,6 @@ window.Quarto = {
 </section>
 <section id="intervention-mechanisms" class="level2">
 <h2 class="anchored" data-anchor-id="intervention-mechanisms">Intervention Mechanisms</h2>
-</section>
-<section id="memory-habituation-and-forgetting" class="level2">
-<h2 class="anchored" data-anchor-id="memory-habituation-and-forgetting">Memory: Habituation and Forgetting</h2>
 </section>
 </section>
 <section id="agent-parameters" class="level1">
@@ -774,7 +800,18 @@ window.Quarto = {
 <span class="listing-date">02.01.2026</span>
 </td>
 </tr>
-<tr data-index="2" data-listing-date-sort="1767339650000" data-listing-file-modified-sort="1767339650687" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1625" data-listing-title-sort="Cognitive Bias" data-listing-filename-sort="Cognitive_Bias.qmd">
+<tr data-index="2" data-listing-date-sort="1767608558000" data-listing-file-modified-sort="1767608558992" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1690" data-listing-title-sort="Behaviour Probability" data-listing-filename-sort="Behaviour_Probability.qmd">
+<td>
+<a href="./Personality/Behaviour_Probability.html" class="title listing-title">Behaviour Probability</a>
+</td>
+<td>
+<span class="listing-author">Hubert Bächli</span>
+</td>
+<td>
+<span class="listing-date">05.01.2026</span>
+</td>
+</tr>
+<tr data-index="3" data-listing-date-sort="1767339650000" data-listing-file-modified-sort="1767339650687" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1625" data-listing-title-sort="Cognitive Bias" data-listing-filename-sort="Cognitive_Bias.qmd">
 <td>
 <a href="./Personality/Cognitive_Bias.html" class="title listing-title">Cognitive Bias</a>
 </td>
@@ -785,7 +822,7 @@ window.Quarto = {
 <span class="listing-date">02.01.2026</span>
 </td>
 </tr>
-<tr data-index="3" data-listing-date-sort="1767339644000" data-listing-file-modified-sort="1767339644785" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2662" data-listing-title-sort="Experiences" data-listing-filename-sort="Experiences.qmd">
+<tr data-index="4" data-listing-date-sort="1767525530000" data-listing-file-modified-sort="1767525530519" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="15" data-listing-word-count-sort="2981" data-listing-title-sort="Experiences" data-listing-filename-sort="Experiences.qmd">
 <td>
 <a href="./Personality/Experiences.html" class="title listing-title">Experiences</a>
 </td>
@@ -793,10 +830,10 @@ window.Quarto = {
 <span class="listing-author">Hubert Bächli</span>
 </td>
 <td>
-<span class="listing-date">02.01.2026</span>
+<span class="listing-date">04.01.2026</span>
 </td>
 </tr>
-<tr data-index="4" data-listing-date-sort="1767339640000" data-listing-file-modified-sort="1767339640724" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1332" data-listing-title-sort="Features" data-listing-filename-sort="Features.qmd">
+<tr data-index="5" data-listing-date-sort="1767471629000" data-listing-file-modified-sort="1767471629149" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1337" data-listing-title-sort="Features" data-listing-filename-sort="Features.qmd">
 <td>
 <a href="./Personality/Features.html" class="title listing-title">Features</a>
 </td>
@@ -804,7 +841,7 @@ window.Quarto = {
 <span class="listing-author">Hubert Bächli</span>
 </td>
 <td>
-<span class="listing-date">02.01.2026</span>
+<span class="listing-date">03.01.2026</span>
 </td>
 </tr>
 </tbody>
@@ -1471,9 +1508,9 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>Ultimately, the simulation is intended to operate with only two inputs. The first is a characterisation of the agent, such as the self-concept described above. The second is a sequence of situations, each defined by objective feature expressions. To enable this, *link functions* are required that transform the given parameters into the quantities needed for the simulation. These link functions are outlined in the following section.</span>
 <span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cognitive Bias {#cog_bias}</span></span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cognitive Evaluation {#cog_bias}</span></span>
 <span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>First, a function is required that transforms an objectively experienced feature expression into a cognitively interpreted feature expression. This transformation is based on the agent’s characterisation, specifically the cognitive bias. To achieve this, the cumulative probability is used. That is, the cumulative probability is computed on the curve of objectively experienced feature expressions. The cognitively interpreted expression is then chosen such that it yields the same cumulative probability on the curve of subjectively experienced feature expressions. In this way, the cognitive bias can be defined as the difference between the curve parameters, expressed as a shift in the mean and a scaling factor for *pvar*. <span class="sc">\&gt;</span> <span class="co">[</span><span class="ot">read more</span><span class="co">](/Personality/Cognitive_Bias.qmd)</span></span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>First, a function is required that transforms an objectively experienced feature expression into a cognitively interpreted feature expression. This transformation is based on the agent’s characterisation, specifically the **cognitive bias**. To achieve this, the cumulative probability is used. That is, the cumulative probability is computed on the curve of objectively experienced feature expressions. The cognitively interpreted expression is then chosen such that it yields the same cumulative probability on the curve of subjectively experienced feature expressions. In this way, the cognitive bias can be defined as the difference between the curve parameters, expressed as a shift in the mean and a scaling factor for *pvar*. <span class="sc">\&gt;</span> <span class="co">[</span><span class="ot">read more</span><span class="co">](/Personality/Cognitive_Bias.qmd)</span></span>
 <span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a><span class="al">![](img/Cognitive_Bias.png)</span></span>
 <span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a></span>
@@ -1491,33 +1528,57 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>A further modulation concerns **affective coping abilities**. These operate on the variance of the real self-concept distribution, effectively broadening it and thereby increasing the probability of positive affect when a situation deviates from the central tendency. Thus, affect computed from the real self-concept can be understood as a purely reactive affective response, whereas the affect computed from the coping-modulated real self-concept reflects the regulated affective response, after affect regulation processes have been applied. <span class="sc">\&gt;</span> <span class="co">[</span><span class="ot">read more</span><span class="co">](/Personality/Affektive_Evaluation.qmd)</span></span>
 <span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>Accordingly, in situations in which cognitive resources are limited, affect is computed primarily on the basis of the real self-concept.</span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>Accordingly, in situations in which cognitive resources are limited, affect is evaluated primarily on the basis of the real self-concept.</span>
 <span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a><span class="al">![](img/Affektive_Evaluation_low_Res.png)</span></span>
 <span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>In contrast, in situations with ample cognitive resources, affect depends more strongly on the ideal self-concept.</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>In contrast, in situations with higher cognitive resources, affect depends more strongly on the ideal self-concept.</span>
 <span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a><span class="al">![](img/Affektive_Evaluation_high_Res.png)</span></span>
 <span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a><span class="fu">## Behavioural Decision</span></span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a><span class="fu">## Behaviour Probability Evaluation {#beh_prob}</span></span>
 <span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>At present, this aspect remains insufficiently specified and requires further exploration. As a first, simplified approach, behavioural decisions are based on the evaluated affect aggregated across all involved features. If this value exceeds the threshold (*1−aff_cop)* , the behaviour is assumed to be enacted. If it falls below this threshold, the behaviour is not enacted.</span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>Conceptually, behavioural probability is similar to the real self-concept. However, affective evaluations are not considered in this case. Instead, the probability is defined as the ratio between the frequency with which a given cognitive interpretation has led to actual behavioural enactment and the total frequency with which this cognitive interpretation has occurred in the past. <span class="sc">\&gt;</span> <span class="co">[</span><span class="ot">read more</span><span class="co">](/Personality/Affektive_Evaluation.qmd)</span></span>
 <span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>This formulation implies that individuals with higher affective coping abilities are more likely to select or engage in situations that do not necessarily promise high levels of positive affect.</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a><span class="al">![](img/Behaviour_Bias.png)</span></span>
 <span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a><span class="fu"># Simulation Processes</span></span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a><span class="fu">## Experiences Evaluation</span></span>
 <span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a><span class="fu">## Situation Selection</span></span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>So far it has been described how agent specific parameters such as cognitive bias self concept and behavioural probability can be inferred from accumulated experiences. By continuously adding new experiences this process captures the concept of **habituation** in which parameters are gradually adjusted to reflect new experiences. It is conceivable that human cognition operates in a similar manner aggregating experiences into a construct referred to here as the self concept. In this sense experiences may continue to influence the self even when the individual can no longer recall the specific events that gave rise to them.</span>
 <span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a><span class="fu">## Intervention Mechanisms</span></span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>At the same time it appears essential that specific experiences can be **forgotten** or at least re evaluated through targeted interventions. To account for this an accessibility factor is introduced as mentioned earlier. This factor is incorporated as an additional weighting term in the computation of all agent parameters. A gradual reduction of accessibility over time allows the simulation of forgetting curves whereas an increase in accessibility enables the modelling of renewed cognitive engagement with past experiences such as rumination or deliberate reappraisal.</span>
 <span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a><span class="fu">## Memory: Habituation and Forgetting</span></span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a><span class="fu">## Situation Preference Evaluation</span></span>
 <span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a><span class="fu"># Agent Parameters</span></span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>At present, this aspect remains insufficiently specified and requires further exploration.</span>
 <span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a><span class="fu">## Updating</span></span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a><span class="fu">### Dependence on Evaluated Affect</span></span>
 <span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a><span class="fu"># Contents</span></span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>As a first, simplified approach, behavioural decisions are based on the evaluated affect aggregated across all involved features. If this value exceeds the threshold (*1−aff_cop)* , the behaviour is assumed to be enacted. If it falls below this threshold, the behaviour is not enacted.This formulation implies that individuals with higher affective coping abilities are more likely to select or engage in situations that do not necessarily promise high levels of positive affect.</span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a>However, this decision rule also entails a foreseeable consequence. Over time, the distribution of the real self-concept may become increasingly narrow, as only experiences associated with already highly preferred situations are added. This effect could pose challenges for the simulations. At the same time, it is conceivable that this represents a natural developmental process in which individuals increasingly engage only in activities aligned with their preferences. Such a mechanism may offer a potential explanation for the tendency towards centrality of personality traits in later adulthood, when external constraints decrease and individuals gain greater freedom in their choices.</span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a><span class="fu">### Dependence on Commitment</span></span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>In the PersChange simulation, a commitment parameter describes the degree to which an agent is committed to a given situation. This parameter allows behavioural enactment or situation selection to be influenced by situational demands rather than individual preference alone. Although this mechanism may initially appear less intuitive, it captures the fact that individuals often engage in behaviours that do not correspond to their preferences.</span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a>A prominent example is the occupational context, where individuals may generally prefer their profession but nonetheless encounter tasks or situations that are experienced as aversive yet are performed due to external obligations. Under this mechanism, the real self-concept should remains stable as long as commitments remains stable.</span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a><span class="fu">### Combination of Approaches</span></span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a>As both mechanisms described above appear psychologically plausible, it seems advisable to initially implement a combination of the two approaches. This allows simulations to explore scenarios in which either preference-based affective evaluation or situational commitment dominates behavioural decisions, as well as intermediate cases reflecting their interaction.</span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a><span class="fu"># Simulation Processes</span></span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a><span class="fu">## Situation Selection</span></span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a><span class="fu">## Intervention Mechanisms</span></span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a><span class="fu"># Agent Parameters</span></span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a><span class="fu">## Updating</span></span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a><span class="fu"># Contents</span></span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
