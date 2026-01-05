@@ -159,7 +159,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#results-for-objective-features" id="toc-results-for-objective-features" class="nav-link" data-scroll-target="#results-for-objective-features">Results for objective features</a></li>
   <li><a href="#results-for-cognitive-and-affective-interpreted-features-self-concept" id="toc-results-for-cognitive-and-affective-interpreted-features-self-concept" class="nav-link" data-scroll-target="#results-for-cognitive-and-affective-interpreted-features-self-concept">Results for cognitive and affective interpreted features (Self-Concept)</a></li>
   <li><a href="#results-for-real-self-concept-and-ideal-self-concept" id="toc-results-for-real-self-concept-and-ideal-self-concept" class="nav-link" data-scroll-target="#results-for-real-self-concept-and-ideal-self-concept">Results for real Self-Concept and ideal Self-Concept</a></li>
-  <li><a href="#results-for-behavior" id="toc-results-for-behavior" class="nav-link" data-scroll-target="#results-for-behavior">Results for Behavior</a></li>
+  <li><a href="#results-for-behavior-habituation" id="toc-results-for-behavior-habituation" class="nav-link" data-scroll-target="#results-for-behavior-habituation">Results for Behavior (Habituation)</a></li>
   </ul>
 </li>
   <li><a href="#back" id="toc-back" class="nav-link" data-scroll-target="#back">&lt; Back</a></li>
@@ -184,7 +184,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">04.01.2026</p>
+      <p class="date">05.01.2026</p>
     </div>
   </div>
   
@@ -719,10 +719,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>            aff_sd_1 <span class="op">=</span> <span class="fu">scaled_mean_sd</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cog</span>, w <span class="op">=</span> <span class="va">aff</span> <span class="op">*</span> <span class="va">sit_beh</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">sd</span>,</span>
 <span>            aff_mean_0 <span class="op">=</span> <span class="fu">scaled_mean_sd</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cog</span>, w <span class="op">=</span> <span class="va">aff</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span><span class="op">-</span><span class="va">sit_beh</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
 <span>            aff_sd_0 <span class="op">=</span> <span class="fu">scaled_mean_sd</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cog</span>, w <span class="op">=</span> <span class="va">aff</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span><span class="op">-</span><span class="va">sit_beh</span><span class="op">)</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">sd</span>,</span>
-<span>            beh_mean <span class="op">=</span> <span class="fu">scaled_mean_sd</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cog</span>, x_prob <span class="op">=</span> <span class="fl">1</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
-<span>            beh_sd   <span class="op">=</span> <span class="fu">scaled_mean_sd</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cog</span>, x_prob <span class="op">=</span> <span class="fl">1</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">sd</span>,</span>
-<span>            beh_mean_1 <span class="op">=</span> <span class="fu">scaled_mean_sd</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cog</span>, x_prob <span class="op">=</span> <span class="fl">1</span>, w <span class="op">=</span> <span class="va">sit_beh</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
-<span>            beh_sd_1   <span class="op">=</span> <span class="fu">scaled_mean_sd</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cog</span>, x_prob <span class="op">=</span> <span class="fl">1</span>, w <span class="op">=</span> <span class="va">sit_beh</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">sd</span>,</span>
+<span>            beh_mean <span class="op">=</span> <span class="fu">scaled_mean_sd</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cog</span>, x_prob <span class="op">=</span> <span class="fl">1</span>, w <span class="op">=</span> <span class="va">sit_beh</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">mean</span>,</span>
+<span>            beh_sd   <span class="op">=</span> <span class="fu">scaled_mean_sd</span><span class="op">(</span>x <span class="op">=</span> <span class="va">cog</span>, x_prob <span class="op">=</span> <span class="fl">1</span>, w <span class="op">=</span> <span class="va">sit_beh</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">sd</span>,</span>
 <span>            .groups <span class="op">=</span> <span class="st">"drop"</span></span>
 <span>        <span class="op">)</span> <span class="op">%&gt;%</span></span>
 <span>        <span class="fu">mutate</span><span class="op">(</span></span>
@@ -737,9 +735,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>            aff_var_max_0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="va">aff_mean_0</span>,<span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">aff_mean_0</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fl">3</span>,</span>
 <span>            aff_pvar_0 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="va">aff_sd_0</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="va">aff_var_max_0</span>, <span class="fl">1</span><span class="op">)</span>, <span class="fl">0.01</span><span class="op">)</span>, <span class="co"># limitet to max = 1</span></span>
 <span>            beh_var_max <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="va">beh_mean</span>,<span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">beh_mean</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fl">3</span>,</span>
-<span>            beh_pvar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="va">beh_sd</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="va">beh_var_max</span>, <span class="fl">0.01</span><span class="op">)</span>,</span>
-<span>            beh_var_max_1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmin</a></span><span class="op">(</span><span class="va">beh_mean_1</span>,<span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="va">beh_mean_1</span><span class="op">)</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="fl">3</span>,</span>
-<span>            beh_pvar_1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="va">beh_sd_1</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="va">beh_var_max_1</span>, <span class="fl">0.01</span><span class="op">)</span></span>
+<span>            beh_pvar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">pmax</a></span><span class="op">(</span><span class="va">beh_sd</span><span class="op">^</span><span class="fl">2</span> <span class="op">/</span> <span class="va">beh_var_max</span>, <span class="fl">0.01</span><span class="op">)</span></span>
 <span>        <span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section><section id="results-for-objective-features" class="level2"><h2 class="anchored" data-anchor-id="results-for-objective-features">Results for objective features</h2>
@@ -811,21 +807,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 8 N     E     4            0.551      0.381      0.548      0.453</code></pre>
 </div>
 </div>
-</section><section id="results-for-behavior" class="level2"><h2 class="anchored" data-anchor-id="results-for-behavior">Results for Behavior</h2>
+</section><section id="results-for-behavior-habituation" class="level2"><h2 class="anchored" data-anchor-id="results-for-behavior-habituation">Results for Behavior (Habituation)</h2>
 <div class="cell">
-<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">round_res</span><span class="op">(</span><span class="va">res</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"trait"</span>, <span class="st">"facet"</span>, <span class="st">"feature"</span>, <span class="st">"beh_mean"</span>, <span class="st">"beh_pvar"</span>, <span class="st">"beh_mean_1"</span>, <span class="st">"beh_pvar_1"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">round_res</span><span class="op">(</span><span class="va">res</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"trait"</span>, <span class="st">"facet"</span>, <span class="st">"feature"</span>, <span class="st">"beh_mean"</span>, <span class="st">"beh_pvar"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 8 × 7
-  trait facet feature beh_mean beh_pvar beh_mean_1 beh_pvar_1
-  &lt;chr&gt; &lt;chr&gt; &lt;fct&gt;      &lt;dbl&gt;    &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;
-1 N     A     1           0.5      1          0.52       0.99
-2 N     A     2           0.5      1          0.52       0.99
-3 N     D     1           0.45     0.6        0.46       0.51
-4 N     D     2           0.4      0.6        0.41       0.51
-5 N     E     1           0.5      1          0.52       0.99
-6 N     E     2           0.4      0.6        0.41       0.51
-7 N     E     3           0.4      0.6        0.41       0.56
-8 N     E     4           0.4      1.59       0.41       1.47</code></pre>
+<pre><code># A tibble: 8 × 5
+  trait facet feature beh_mean beh_pvar
+  &lt;chr&gt; &lt;chr&gt; &lt;fct&gt;      &lt;dbl&gt;    &lt;dbl&gt;
+1 N     A     1           0.52     0.99
+2 N     A     2           0.52     0.99
+3 N     D     1           0.46     0.51
+4 N     D     2           0.41     0.51
+5 N     E     1           0.52     0.99
+6 N     E     2           0.41     0.51
+7 N     E     3           0.41     0.56
+8 N     E     4           0.41     1.47</code></pre>
 </div>
 </div>
 </section></section><section id="back" class="level1"><h1>&lt; <a href="../Personality.html#experiences">Back</a>
@@ -1774,63 +1770,59 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb52-517"><a href="#cb52-517" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_sd_1 =</span> <span class="fu">scaled_mean_sd</span>(<span class="at">x =</span> cog, <span class="at">w =</span> aff <span class="sc">*</span> sit_beh, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>sd,</span>
 <span id="cb52-518"><a href="#cb52-518" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_mean_0 =</span> <span class="fu">scaled_mean_sd</span>(<span class="at">x =</span> cog, <span class="at">w =</span> aff <span class="sc">*</span> (<span class="dv">1</span><span class="sc">-</span>sit_beh), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>mean,</span>
 <span id="cb52-519"><a href="#cb52-519" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_sd_0 =</span> <span class="fu">scaled_mean_sd</span>(<span class="at">x =</span> cog, <span class="at">w =</span> aff <span class="sc">*</span> (<span class="dv">1</span><span class="sc">-</span>sit_beh), <span class="at">na.rm =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>sd,</span>
-<span id="cb52-520"><a href="#cb52-520" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_mean =</span> <span class="fu">scaled_mean_sd</span>(<span class="at">x =</span> cog, <span class="at">x_prob =</span> <span class="dv">1</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>mean,</span>
-<span id="cb52-521"><a href="#cb52-521" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_sd   =</span> <span class="fu">scaled_mean_sd</span>(<span class="at">x =</span> cog, <span class="at">x_prob =</span> <span class="dv">1</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>sd,</span>
-<span id="cb52-522"><a href="#cb52-522" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_mean_1 =</span> <span class="fu">scaled_mean_sd</span>(<span class="at">x =</span> cog, <span class="at">x_prob =</span> <span class="dv">1</span>, <span class="at">w =</span> sit_beh, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>mean,</span>
-<span id="cb52-523"><a href="#cb52-523" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_sd_1   =</span> <span class="fu">scaled_mean_sd</span>(<span class="at">x =</span> cog, <span class="at">x_prob =</span> <span class="dv">1</span>, <span class="at">w =</span> sit_beh, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>sd,</span>
-<span id="cb52-524"><a href="#cb52-524" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb52-525"><a href="#cb52-525" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">%&gt;%</span></span>
-<span id="cb52-526"><a href="#cb52-526" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mutate</span>(</span>
-<span id="cb52-527"><a href="#cb52-527" aria-hidden="true" tabindex="-1"></a>            <span class="at">obj_var_max =</span> <span class="fu">pmin</span>(obj_mean,(<span class="dv">1</span> <span class="sc">-</span> obj_mean))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
-<span id="cb52-528"><a href="#cb52-528" aria-hidden="true" tabindex="-1"></a>            <span class="at">obj_pvar =</span> <span class="fu">pmax</span>(obj_sd<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> obj_var_max, <span class="fl">0.01</span>),</span>
-<span id="cb52-529"><a href="#cb52-529" aria-hidden="true" tabindex="-1"></a>            <span class="at">cog_var_max =</span> <span class="fu">pmin</span>(cog_mean,(<span class="dv">1</span> <span class="sc">-</span> cog_mean))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
-<span id="cb52-530"><a href="#cb52-530" aria-hidden="true" tabindex="-1"></a>            <span class="at">cog_pvar =</span> <span class="fu">pmax</span>(cog_sd<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> cog_var_max, <span class="fl">0.01</span>),</span>
-<span id="cb52-531"><a href="#cb52-531" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_var_max =</span> <span class="fu">pmin</span>(aff_mean,(<span class="dv">1</span> <span class="sc">-</span> aff_mean))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
-<span id="cb52-532"><a href="#cb52-532" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_pvar =</span> <span class="fu">pmax</span>(<span class="fu">pmin</span>(aff_sd<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> aff_var_max, <span class="dv">1</span>), <span class="fl">0.01</span>), <span class="co"># limitet to max = 1</span></span>
-<span id="cb52-533"><a href="#cb52-533" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_var_max_1 =</span> <span class="fu">pmin</span>(aff_mean_1,(<span class="dv">1</span> <span class="sc">-</span> aff_mean_1))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
-<span id="cb52-534"><a href="#cb52-534" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_pvar_1 =</span> <span class="fu">pmax</span>(<span class="fu">pmin</span>(aff_sd_1<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> aff_var_max_1, <span class="dv">1</span>), <span class="fl">0.01</span>), <span class="co"># limitet to max = 1</span></span>
-<span id="cb52-535"><a href="#cb52-535" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_var_max_0 =</span> <span class="fu">pmin</span>(aff_mean_0,(<span class="dv">1</span> <span class="sc">-</span> aff_mean_0))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
-<span id="cb52-536"><a href="#cb52-536" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_pvar_0 =</span> <span class="fu">pmax</span>(<span class="fu">pmin</span>(aff_sd_0<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> aff_var_max_0, <span class="dv">1</span>), <span class="fl">0.01</span>), <span class="co"># limitet to max = 1</span></span>
-<span id="cb52-537"><a href="#cb52-537" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_var_max =</span> <span class="fu">pmin</span>(beh_mean,(<span class="dv">1</span> <span class="sc">-</span> beh_mean))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
-<span id="cb52-538"><a href="#cb52-538" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_pvar =</span> <span class="fu">pmax</span>(beh_sd<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> beh_var_max, <span class="fl">0.01</span>),</span>
-<span id="cb52-539"><a href="#cb52-539" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_var_max_1 =</span> <span class="fu">pmin</span>(beh_mean_1,(<span class="dv">1</span> <span class="sc">-</span> beh_mean_1))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
-<span id="cb52-540"><a href="#cb52-540" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_pvar_1 =</span> <span class="fu">pmax</span>(beh_sd_1<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> beh_var_max_1, <span class="fl">0.01</span>)</span>
-<span id="cb52-541"><a href="#cb52-541" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb52-542"><a href="#cb52-542" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb52-543"><a href="#cb52-543" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-544"><a href="#cb52-544" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results for objective features</span></span>
-<span id="cb52-545"><a href="#cb52-545" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-548"><a href="#cb52-548" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb52-549"><a href="#cb52-549" aria-hidden="true" tabindex="-1"></a><span class="fu">round_res</span>(res[, <span class="fu">c</span>(<span class="st">"trait"</span>, <span class="st">"facet"</span>, <span class="st">"feature"</span>, <span class="st">"obj_mean"</span>, <span class="st">"obj_pvar"</span>)], <span class="dv">2</span>)</span>
-<span id="cb52-550"><a href="#cb52-550" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb52-551"><a href="#cb52-551" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-552"><a href="#cb52-552" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results for cognitive and affective interpreted features (Self-Concept)</span></span>
-<span id="cb52-553"><a href="#cb52-553" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-556"><a href="#cb52-556" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb52-557"><a href="#cb52-557" aria-hidden="true" tabindex="-1"></a>goal <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb52-558"><a href="#cb52-558" aria-hidden="true" tabindex="-1"></a>    <span class="at">cog_mean =</span> <span class="fu">c</span>(mean_1, mean_1, mean_3, mean_4, mean_1, mean_4, mean_4, mean_6),</span>
-<span id="cb52-559"><a href="#cb52-559" aria-hidden="true" tabindex="-1"></a>    <span class="at">cog_pvar =</span> <span class="fu">c</span>(pvar_1, pvar_1, pvar_3, pvar_4, pvar_1, pvar_4, pvar_4, pvar_6),</span>
-<span id="cb52-560"><a href="#cb52-560" aria-hidden="true" tabindex="-1"></a>    <span class="at">aff_mean =</span> <span class="fu">c</span>(mean_1, mean_2, mean_1, mean_5, mean_1, mean_5, mean_5, mean_5),</span>
-<span id="cb52-561"><a href="#cb52-561" aria-hidden="true" tabindex="-1"></a>    <span class="at">aff_pvar =</span> <span class="fu">c</span>(pvar_1, pvar_2, pvar_1, pvar_5, pvar_1, pvar_5, pvar_5, pvar_5)</span>
-<span id="cb52-562"><a href="#cb52-562" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb52-563"><a href="#cb52-563" aria-hidden="true" tabindex="-1"></a>goal</span>
-<span id="cb52-564"><a href="#cb52-564" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-565"><a href="#cb52-565" aria-hidden="true" tabindex="-1"></a><span class="fu">round_res</span>(res[, <span class="fu">c</span>(<span class="st">"trait"</span>, <span class="st">"facet"</span>, <span class="st">"feature"</span>, <span class="st">"cog_mean"</span>, <span class="st">"cog_pvar"</span>, <span class="st">"aff_mean"</span>, <span class="st">"aff_pvar"</span>)], <span class="dv">3</span>)</span>
-<span id="cb52-566"><a href="#cb52-566" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb52-567"><a href="#cb52-567" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-568"><a href="#cb52-568" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results for real Self-Concept and ideal Self-Concept</span></span>
-<span id="cb52-569"><a href="#cb52-569" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-572"><a href="#cb52-572" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb52-573"><a href="#cb52-573" aria-hidden="true" tabindex="-1"></a><span class="fu">round_res</span>(res[, <span class="fu">c</span>(<span class="st">"trait"</span>, <span class="st">"facet"</span>, <span class="st">"feature"</span>, <span class="st">"aff_mean_1"</span>, <span class="st">"aff_pvar_1"</span>, <span class="st">"aff_mean_0"</span>, <span class="st">"aff_pvar_0"</span>)], <span class="dv">3</span>)</span>
-<span id="cb52-574"><a href="#cb52-574" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb52-575"><a href="#cb52-575" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-576"><a href="#cb52-576" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results for Behavior</span></span>
-<span id="cb52-577"><a href="#cb52-577" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-580"><a href="#cb52-580" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb52-581"><a href="#cb52-581" aria-hidden="true" tabindex="-1"></a><span class="fu">round_res</span>(res[, <span class="fu">c</span>(<span class="st">"trait"</span>, <span class="st">"facet"</span>, <span class="st">"feature"</span>, <span class="st">"beh_mean"</span>, <span class="st">"beh_pvar"</span>, <span class="st">"beh_mean_1"</span>, <span class="st">"beh_pvar_1"</span>)], <span class="dv">2</span>)</span>
-<span id="cb52-582"><a href="#cb52-582" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb52-583"><a href="#cb52-583" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb52-584"><a href="#cb52-584" aria-hidden="true" tabindex="-1"></a><span class="fu"># \&lt; [Back](/Personality.qmd#experiences)</span></span>
+<span id="cb52-520"><a href="#cb52-520" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_mean =</span> <span class="fu">scaled_mean_sd</span>(<span class="at">x =</span> cog, <span class="at">x_prob =</span> <span class="dv">1</span>, <span class="at">w =</span> sit_beh, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>mean,</span>
+<span id="cb52-521"><a href="#cb52-521" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_sd   =</span> <span class="fu">scaled_mean_sd</span>(<span class="at">x =</span> cog, <span class="at">x_prob =</span> <span class="dv">1</span>, <span class="at">w =</span> sit_beh, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>sd,</span>
+<span id="cb52-522"><a href="#cb52-522" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb52-523"><a href="#cb52-523" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">%&gt;%</span></span>
+<span id="cb52-524"><a href="#cb52-524" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mutate</span>(</span>
+<span id="cb52-525"><a href="#cb52-525" aria-hidden="true" tabindex="-1"></a>            <span class="at">obj_var_max =</span> <span class="fu">pmin</span>(obj_mean,(<span class="dv">1</span> <span class="sc">-</span> obj_mean))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
+<span id="cb52-526"><a href="#cb52-526" aria-hidden="true" tabindex="-1"></a>            <span class="at">obj_pvar =</span> <span class="fu">pmax</span>(obj_sd<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> obj_var_max, <span class="fl">0.01</span>),</span>
+<span id="cb52-527"><a href="#cb52-527" aria-hidden="true" tabindex="-1"></a>            <span class="at">cog_var_max =</span> <span class="fu">pmin</span>(cog_mean,(<span class="dv">1</span> <span class="sc">-</span> cog_mean))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
+<span id="cb52-528"><a href="#cb52-528" aria-hidden="true" tabindex="-1"></a>            <span class="at">cog_pvar =</span> <span class="fu">pmax</span>(cog_sd<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> cog_var_max, <span class="fl">0.01</span>),</span>
+<span id="cb52-529"><a href="#cb52-529" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_var_max =</span> <span class="fu">pmin</span>(aff_mean,(<span class="dv">1</span> <span class="sc">-</span> aff_mean))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
+<span id="cb52-530"><a href="#cb52-530" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_pvar =</span> <span class="fu">pmax</span>(<span class="fu">pmin</span>(aff_sd<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> aff_var_max, <span class="dv">1</span>), <span class="fl">0.01</span>), <span class="co"># limitet to max = 1</span></span>
+<span id="cb52-531"><a href="#cb52-531" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_var_max_1 =</span> <span class="fu">pmin</span>(aff_mean_1,(<span class="dv">1</span> <span class="sc">-</span> aff_mean_1))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
+<span id="cb52-532"><a href="#cb52-532" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_pvar_1 =</span> <span class="fu">pmax</span>(<span class="fu">pmin</span>(aff_sd_1<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> aff_var_max_1, <span class="dv">1</span>), <span class="fl">0.01</span>), <span class="co"># limitet to max = 1</span></span>
+<span id="cb52-533"><a href="#cb52-533" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_var_max_0 =</span> <span class="fu">pmin</span>(aff_mean_0,(<span class="dv">1</span> <span class="sc">-</span> aff_mean_0))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
+<span id="cb52-534"><a href="#cb52-534" aria-hidden="true" tabindex="-1"></a>            <span class="at">aff_pvar_0 =</span> <span class="fu">pmax</span>(<span class="fu">pmin</span>(aff_sd_0<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> aff_var_max_0, <span class="dv">1</span>), <span class="fl">0.01</span>), <span class="co"># limitet to max = 1</span></span>
+<span id="cb52-535"><a href="#cb52-535" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_var_max =</span> <span class="fu">pmin</span>(beh_mean,(<span class="dv">1</span> <span class="sc">-</span> beh_mean))<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="dv">3</span>,</span>
+<span id="cb52-536"><a href="#cb52-536" aria-hidden="true" tabindex="-1"></a>            <span class="at">beh_pvar =</span> <span class="fu">pmax</span>(beh_sd<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> beh_var_max, <span class="fl">0.01</span>)</span>
+<span id="cb52-537"><a href="#cb52-537" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb52-538"><a href="#cb52-538" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb52-539"><a href="#cb52-539" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-540"><a href="#cb52-540" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results for objective features</span></span>
+<span id="cb52-541"><a href="#cb52-541" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-544"><a href="#cb52-544" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb52-545"><a href="#cb52-545" aria-hidden="true" tabindex="-1"></a><span class="fu">round_res</span>(res[, <span class="fu">c</span>(<span class="st">"trait"</span>, <span class="st">"facet"</span>, <span class="st">"feature"</span>, <span class="st">"obj_mean"</span>, <span class="st">"obj_pvar"</span>)], <span class="dv">2</span>)</span>
+<span id="cb52-546"><a href="#cb52-546" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb52-547"><a href="#cb52-547" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-548"><a href="#cb52-548" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results for cognitive and affective interpreted features (Self-Concept)</span></span>
+<span id="cb52-549"><a href="#cb52-549" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-552"><a href="#cb52-552" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb52-553"><a href="#cb52-553" aria-hidden="true" tabindex="-1"></a>goal <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb52-554"><a href="#cb52-554" aria-hidden="true" tabindex="-1"></a>    <span class="at">cog_mean =</span> <span class="fu">c</span>(mean_1, mean_1, mean_3, mean_4, mean_1, mean_4, mean_4, mean_6),</span>
+<span id="cb52-555"><a href="#cb52-555" aria-hidden="true" tabindex="-1"></a>    <span class="at">cog_pvar =</span> <span class="fu">c</span>(pvar_1, pvar_1, pvar_3, pvar_4, pvar_1, pvar_4, pvar_4, pvar_6),</span>
+<span id="cb52-556"><a href="#cb52-556" aria-hidden="true" tabindex="-1"></a>    <span class="at">aff_mean =</span> <span class="fu">c</span>(mean_1, mean_2, mean_1, mean_5, mean_1, mean_5, mean_5, mean_5),</span>
+<span id="cb52-557"><a href="#cb52-557" aria-hidden="true" tabindex="-1"></a>    <span class="at">aff_pvar =</span> <span class="fu">c</span>(pvar_1, pvar_2, pvar_1, pvar_5, pvar_1, pvar_5, pvar_5, pvar_5)</span>
+<span id="cb52-558"><a href="#cb52-558" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb52-559"><a href="#cb52-559" aria-hidden="true" tabindex="-1"></a>goal</span>
+<span id="cb52-560"><a href="#cb52-560" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-561"><a href="#cb52-561" aria-hidden="true" tabindex="-1"></a><span class="fu">round_res</span>(res[, <span class="fu">c</span>(<span class="st">"trait"</span>, <span class="st">"facet"</span>, <span class="st">"feature"</span>, <span class="st">"cog_mean"</span>, <span class="st">"cog_pvar"</span>, <span class="st">"aff_mean"</span>, <span class="st">"aff_pvar"</span>)], <span class="dv">3</span>)</span>
+<span id="cb52-562"><a href="#cb52-562" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb52-563"><a href="#cb52-563" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-564"><a href="#cb52-564" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results for real Self-Concept and ideal Self-Concept</span></span>
+<span id="cb52-565"><a href="#cb52-565" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-568"><a href="#cb52-568" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb52-569"><a href="#cb52-569" aria-hidden="true" tabindex="-1"></a><span class="fu">round_res</span>(res[, <span class="fu">c</span>(<span class="st">"trait"</span>, <span class="st">"facet"</span>, <span class="st">"feature"</span>, <span class="st">"aff_mean_1"</span>, <span class="st">"aff_pvar_1"</span>, <span class="st">"aff_mean_0"</span>, <span class="st">"aff_pvar_0"</span>)], <span class="dv">3</span>)</span>
+<span id="cb52-570"><a href="#cb52-570" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb52-571"><a href="#cb52-571" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-572"><a href="#cb52-572" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results for Behavior (Habituation)</span></span>
+<span id="cb52-573"><a href="#cb52-573" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-576"><a href="#cb52-576" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb52-577"><a href="#cb52-577" aria-hidden="true" tabindex="-1"></a><span class="fu">round_res</span>(res[, <span class="fu">c</span>(<span class="st">"trait"</span>, <span class="st">"facet"</span>, <span class="st">"feature"</span>, <span class="st">"beh_mean"</span>, <span class="st">"beh_pvar"</span>)], <span class="dv">2</span>)</span>
+<span id="cb52-578"><a href="#cb52-578" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb52-579"><a href="#cb52-579" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-580"><a href="#cb52-580" aria-hidden="true" tabindex="-1"></a><span class="fu"># \&lt; [Back](/Personality.qmd#experiences)</span></span>
 </code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
