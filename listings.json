@@ -8,14 +8,20 @@
     ]
   },
   {
-    "listing": "/Personality.html",
+    "listing": "/Cognition.html",
     "items": [
-      "/Personality/Affektive_Evaluation.html",
-      "/Personality/Aggregating_FaT.html",
-      "/Personality/Behaviour_Bias.html",
-      "/Personality/Cognitive_Bias.html",
-      "/Personality/Experiences.html",
-      "/Personality/Features.html"
+      "/Cognition/Cognitive_Bias.html"
+    ]
+  },
+  {
+    "listing": "/Sketchbooks/Personality.html",
+    "items": [
+      "/Sketchbooks/Personality/Affektive_Evaluation.html",
+      "/Sketchbooks/Personality/Aggregating_FaT.html",
+      "/Sketchbooks/Personality/Behaviour_Bias.html",
+      "/Sketchbooks/Personality/Cognitive_Bias.html",
+      "/Sketchbooks/Personality/Experiences.html",
+      "/Sketchbooks/Personality/Features.html"
     ]
   }
 ]
