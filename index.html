@@ -125,11 +125,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">About</span></a>
+<span class="menu-text">Proposal</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./Cognition.html"> 
-<span class="menu-text">Cognitive Interpretation</span></a>
+<span class="menu-text">Concepts</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./Sketchbooks.html"> 
@@ -156,7 +156,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#research-approach" id="toc-research-approach" class="nav-link" data-scroll-target="#research-approach">Research Approach</a></li>
   <li><a href="#planned-schedule" id="toc-planned-schedule" class="nav-link" data-scroll-target="#planned-schedule">Planned Schedule</a></li>
   </ul>
-</nav>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content">
@@ -203,14 +203,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="aim-of-the-thesis" class="level1">
 <h1>Aim of the Thesis</h1>
-<hr>
 <p>The aim of this thesis is to extend the PersChange simulation model by introducing a formalised mechanism for the adaptation of cognitive reactions to experienced situational features. In the current version of PersChange, cognitive reactions are specified as external inputs together with feature expressions. The proposed extension aims to enable the computation of cognitive reactions within the simulation itself, based on an personal characterisation and accumulated experiences. Ultimately, this mechanism is intended to be fully integrated into the existing simulation framework in line with the modelling principles underlying PersChange.</p>
 <p>Building on contemporary theories of personality development, the proposed extension seeks to model how repeated experiences shape cognitive interpretation processes over time. The focus lies on capturing systematic adaptation processes rather than reproducing empirical data. In the long term, this approach is intended to support the development of empirically testable hypotheses concerning the factors that contribute to personality change across the lifespan.</p>
 <p>As PersChange is implemented in Python, the final version of the proposed extension will likewise be delivered in Python. Initial explorations and preliminary investigations of model ideas are conducted using R, allowing for rapid prototyping and conceptual testing prior to full integration into the PersChange model.</p>
 </section>
 <section id="research-approach" class="level1">
 <h1>Research Approach</h1>
-<hr>
 <p>A literature review is expected to identify models that may be adapted or integrated into the proposed framework. As an initial point of reference, however, Prospect Theory appears to provide a particularly promising starting point, despite originating from a different domain of psychology. Of particular interest is the value function, which describes how objective gains and losses are transformed into subjective evaluations. This formulation contains two core ideas that may also be relevant for modelling cognitive interpretation processes. First, subjective interpretation appears to be reference dependent, meaning that evaluations are made relative to an internal reference point rather than on an absolute scale. Second, interpretations are not assumed to be linear. The notion of diminishing marginal utility in Prospect Theory suggests that proportional changes in objective input do not necessarily result in proportional changes in subjective response. Translated to the present context, a doubling of an objective situational feature would therefore not be expected to produce a doubling of the corresponding cognitive reaction. Mathematical formulations derived from Prospect Theory may thus be adapted to suit the aims of the present work. A particularly relevant contribution in this context is the simulation study by Pachur, Suter, and Hertwig (2017), which demonstrates how prospect-theoretic assumptions can be combined with heuristic models and evaluated using empirical data.</p>
 <p>Building on existing theories of personality development and on mathematical formulations derived from established models, several original ideas and adaptations are developed. One or two selected modelling approaches are subsequently implemented within the existing PersChange simulation.</p>
 <p>Using the implemented approaches and a clearly defined parameter range, a set of simulations is then conducted. These simulations serve to explore the qualitative behaviour of the model, to identify emergent dynamics, and to assess the plausibility of the proposed mechanisms.</p>
@@ -221,159 +219,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th></th>
+<th>Date</th>
 <th>Task</th>
-<th><em>Doc/Link</em></th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
-<th></th>
+<th>Doc/Link</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>31.01.2026</strong></td>
 <td>Finalising the proposal</td>
-<td><a href="./index.html">Proposal</a></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td><a href="index.pdf">Proposal</a></td>
 </tr>
 <tr class="even">
-<td><strong>30.04 2026</strong></td>
+<td><strong>30.04.2026</strong></td>
 <td>Complete the conceptual outline for the “Cognitive Interpretation” <em>(R)</em></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td><strong>15.05.2026</strong></td>
 <td>Integrate the approach into PersChange <em>(Python)</em></td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
 </tr>
 <tr class="even">
 <td><strong><em>??.05.2026</em></strong></td>
 <td>Master’s thesis presentation <em>(date to be arranged with W. Bleidorn)</em></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td><strong><em>??.06.2026</em></strong></td>
 <td>Master’s examination <em>(date to be arranged with W. Bleidorn)</em></td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
 </tr>
 <tr class="even">
 <td><strong>30.06.2026</strong></td>
 <td>Finalising the integration in PersChange <em>(Python)</em></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td><strong>30.08.2026</strong></td>
 <td>Conduct the planned investigations and derive hypotheses relevant to the CHILL project from the findings</td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
 </tr>
 <tr class="even">
 <td><strong>30.09.2026</strong></td>
 <td>Submit draft version of the thesis</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td><strong><em>??.10.2026</em></strong></td>
 <td>Master’s thesis presentation <em>(date to be arranged with W. Bleidorn)</em></td>
 <td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
 </tr>
 <tr class="even">
 <td><strong>01.12.2026</strong></td>
 <td>Submit final version of the thesis</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
 <td></td>
 </tr>
 </tbody>
@@ -860,58 +759,57 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Proposal"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Hubert Baechli"</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu"># **Adaptation of Cognitive Reactions to Experienced Situational Features**</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>*An Extension of the PersChange Model*</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>Recent lifespan perspectives emphasise that personality development reflects systematic adaptation to environmental demands rather than random fluctuation across time (Bleidorn, 2024). Contemporary personality theories increasingly conceptualise personality as a dynamic process shaped by momentary reactions to situations and their accumulation over time (Fleeson, 2001; Fleeson &amp; Jayawickreme, 2015). In line with this view, the TESSERA framework describes how situational triggers elicit cognitive, affective, and behavioural reactions that gradually contribute to personality development (Wrzus &amp; Roberts, 2017). Taken together, these approaches converge on the idea that personality change can be understood as an adaptive process through which individuals adjust their cognitive, affective, and behavioural reactions to the situations they repeatedly experience. The aim of this thesis is to formalise and simulate this adaptive process for cognitive reactions within an extension of the PersChange model.</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>The present work builds on the PersChange simulation model, which is currently being developed by R. Tobias within the CHILL project. PersChange is designed to model personality change from an agent perspective by explicitly formalising how individuals interpret experiences and derive stable tendencies from them. In line with a glass box modelling approach, all assumed psychological processes are represented deterministically and parametrically. At present, PersChange focuses on the trait Neuroticism and on three associated cognitive reactions, namely anxiety, anger, and injustice. These reactions serve as the primary channels through which situational features are cognitively interpreted and integrated over time.</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>Although the current focus is on Neuroticism and the specified cognitive reactions, the proposed approach is intended to be generic and extensible, allowing objective situational features to be cognitively interpreted and mapped onto cognitive reactions associated with any of the Big Five traits. In later extensions, it may also be possible for a single situational feature to map onto multiple cognitive reactions, or conversely for multiple situational features to converge onto a single cognitive reaction.</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>Accordingly, two central concepts are introduced. First, **feature expression** represents an objective evaluation of a situation, for example the harshness that prevails in a given situation. Second, the **cognitive reaction** represents the cognitive interpretation of this feature expression, such as the extent to which the criticism is perceived as just or unjust. These two values are stored pairwise as elements within the set of **experiences**.</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu"># Aim of the Thesis</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>The aim of this thesis is to extend the PersChange simulation model by introducing a formalised mechanism for the adaptation of cognitive reactions to experienced situational features. In the current version of PersChange, cognitive reactions are specified as external inputs together with feature expressions. The proposed extension aims to enable the computation of cognitive reactions within the simulation itself, based on an personal characterisation and accumulated experiences. Ultimately, this mechanism is intended to be fully integrated into the existing simulation framework in line with the modelling principles underlying PersChange.</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>Building on contemporary theories of personality development, the proposed extension seeks to model how repeated experiences shape cognitive interpretation processes over time. The focus lies on capturing systematic adaptation processes rather than reproducing empirical data. In the long term, this approach is intended to support the development of empirically testable hypotheses concerning the factors that contribute to personality change across the lifespan.</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>As PersChange is implemented in Python, the final version of the proposed extension will likewise be delivered in Python. Initial explorations and preliminary investigations of model ideas are conducted using R, allowing for rapid prototyping and conceptual testing prior to full integration into the PersChange model.</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="fu"># Research Approach</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>------------------------------------------------------------------------</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>A literature review is expected to identify models that may be adapted or integrated into the proposed framework. As an initial point of reference, however, Prospect Theory appears to provide a particularly promising starting point, despite originating from a different domain of psychology. Of particular interest is the value function, which describes how objective gains and losses are transformed into subjective evaluations. This formulation contains two core ideas that may also be relevant for modelling cognitive interpretation processes. First, subjective interpretation appears to be reference dependent, meaning that evaluations are made relative to an internal reference point rather than on an absolute scale. Second, interpretations are not assumed to be linear. The notion of diminishing marginal utility in Prospect Theory suggests that proportional changes in objective input do not necessarily result in proportional changes in subjective response. Translated to the present context, a doubling of an objective situational feature would therefore not be expected to produce a doubling of the corresponding cognitive reaction. Mathematical formulations derived from Prospect Theory may thus be adapted to suit the aims of the present work. A particularly relevant contribution in this context is the simulation study by Pachur, Suter, and Hertwig (2017), which demonstrates how prospect-theoretic assumptions can be combined with heuristic models and evaluated using empirical data.</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>Building on existing theories of personality development and on mathematical formulations derived from established models, several original ideas and adaptations are developed. One or two selected modelling approaches are subsequently implemented within the existing PersChange simulation.</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>Using the implemented approaches and a clearly defined parameter range, a set of simulations is then conducted. These simulations serve to explore the qualitative behaviour of the model, to identify emergent dynamics, and to assess the plausibility of the proposed mechanisms.</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>Based on these exploratory results, hypotheses relevant to the CHILL project are derived, providing a foundation for future model refinement and empirical investigation.</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="fu"># Planned Schedule</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>|   | Task | *Doc/Link* |   |   |   |   |   |   |   |   |   |</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>|-----------------|-----------------------------|-----------------|-----------------|-----------------------------|-----------------|-----------------------------|-----------------|-----------------------------|-----------------|-----------------|-----------------|</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>| **31.01.2026** | Finalising the proposal | <span class="co">[</span><span class="ot">Proposal</span><span class="co">](index.qmd)</span> |  |  |  |  |  |  |  |  |  |</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>| **30.04 2026** | Complete the conceptual outline for the “Cognitive Interpretation” *(R)* |  |  |  |  |  |  |  |  |  |  |</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>| **15.05.2026** | Integrate the approach into PersChange *(Python)* |  |  |  |  |  |  |  |  |  |  |</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>| ***??.05.2026*** | Master’s thesis presentation *(date to be arranged with W. Bleidorn)* |  |  |  |  |  |  |  |  |  |  |</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>| ***??.06.2026*** | Master’s examination *(date to be arranged with W. Bleidorn)* |  |  |  |  |  |  |  |  |  |  |</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>| **30.06.2026** | Finalising the integration in PersChange *(Python)* |  |  |  |  |  |  |  |  |  |  |</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>| **30.08.2026** | Conduct the planned investigations and derive hypotheses relevant to the CHILL project from the findings |  |  |  |  |  |  |  |  |  |  |</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>| **30.09.2026** | Submit draft version of the thesis |  |  |  |  |  |  |  |  |  |  |</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>| ***??.10.2026*** | Master’s thesis presentation *(date to be arranged with W. Bleidorn)* |  |  |  |  |  |  |  |  |  |  |</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>| **01.12.2026** | Submit final version of the thesis |  |  |  |  |  |  |  |  |  |  |</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">  pdf: default</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu"># **Adaptation of Cognitive Reactions to Experienced Situational Features**</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>*An Extension of the PersChange Model*</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Recent lifespan perspectives emphasise that personality development reflects systematic adaptation to environmental demands rather than random fluctuation across time (Bleidorn, 2024). Contemporary personality theories increasingly conceptualise personality as a dynamic process shaped by momentary reactions to situations and their accumulation over time (Fleeson, 2001; Fleeson &amp; Jayawickreme, 2015). In line with this view, the TESSERA framework describes how situational triggers elicit cognitive, affective, and behavioural reactions that gradually contribute to personality development (Wrzus &amp; Roberts, 2017). Taken together, these approaches converge on the idea that personality change can be understood as an adaptive process through which individuals adjust their cognitive, affective, and behavioural reactions to the situations they repeatedly experience. The aim of this thesis is to formalise and simulate this adaptive process for cognitive reactions within an extension of the PersChange model.</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>The present work builds on the PersChange simulation model, which is currently being developed by R. Tobias within the CHILL project. PersChange is designed to model personality change from an agent perspective by explicitly formalising how individuals interpret experiences and derive stable tendencies from them. In line with a glass box modelling approach, all assumed psychological processes are represented deterministically and parametrically. At present, PersChange focuses on the trait Neuroticism and on three associated cognitive reactions, namely anxiety, anger, and injustice. These reactions serve as the primary channels through which situational features are cognitively interpreted and integrated over time.</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>Although the current focus is on Neuroticism and the specified cognitive reactions, the proposed approach is intended to be generic and extensible, allowing objective situational features to be cognitively interpreted and mapped onto cognitive reactions associated with any of the Big Five traits. In later extensions, it may also be possible for a single situational feature to map onto multiple cognitive reactions, or conversely for multiple situational features to converge onto a single cognitive reaction.</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>Accordingly, two central concepts are introduced. First, **feature expression** represents an objective evaluation of a situation, for example the harshness that prevails in a given situation. Second, the **cognitive reaction** represents the cognitive interpretation of this feature expression, such as the extent to which the criticism is perceived as just or unjust. These two values are stored pairwise as elements within the set of **experiences**.</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu"># Aim of the Thesis</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>The aim of this thesis is to extend the PersChange simulation model by introducing a formalised mechanism for the adaptation of cognitive reactions to experienced situational features. In the current version of PersChange, cognitive reactions are specified as external inputs together with feature expressions. The proposed extension aims to enable the computation of cognitive reactions within the simulation itself, based on an personal characterisation and accumulated experiences. Ultimately, this mechanism is intended to be fully integrated into the existing simulation framework in line with the modelling principles underlying PersChange.</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>Building on contemporary theories of personality development, the proposed extension seeks to model how repeated experiences shape cognitive interpretation processes over time. The focus lies on capturing systematic adaptation processes rather than reproducing empirical data. In the long term, this approach is intended to support the development of empirically testable hypotheses concerning the factors that contribute to personality change across the lifespan.</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>As PersChange is implemented in Python, the final version of the proposed extension will likewise be delivered in Python. Initial explorations and preliminary investigations of model ideas are conducted using R, allowing for rapid prototyping and conceptual testing prior to full integration into the PersChange model.</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="fu"># Research Approach</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>A literature review is expected to identify models that may be adapted or integrated into the proposed framework. As an initial point of reference, however, Prospect Theory appears to provide a particularly promising starting point, despite originating from a different domain of psychology. Of particular interest is the value function, which describes how objective gains and losses are transformed into subjective evaluations. This formulation contains two core ideas that may also be relevant for modelling cognitive interpretation processes. First, subjective interpretation appears to be reference dependent, meaning that evaluations are made relative to an internal reference point rather than on an absolute scale. Second, interpretations are not assumed to be linear. The notion of diminishing marginal utility in Prospect Theory suggests that proportional changes in objective input do not necessarily result in proportional changes in subjective response. Translated to the present context, a doubling of an objective situational feature would therefore not be expected to produce a doubling of the corresponding cognitive reaction. Mathematical formulations derived from Prospect Theory may thus be adapted to suit the aims of the present work. A particularly relevant contribution in this context is the simulation study by Pachur, Suter, and Hertwig (2017), which demonstrates how prospect-theoretic assumptions can be combined with heuristic models and evaluated using empirical data.</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>Building on existing theories of personality development and on mathematical formulations derived from established models, several original ideas and adaptations are developed. One or two selected modelling approaches are subsequently implemented within the existing PersChange simulation.</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>Using the implemented approaches and a clearly defined parameter range, a set of simulations is then conducted. These simulations serve to explore the qualitative behaviour of the model, to identify emergent dynamics, and to assess the plausibility of the proposed mechanisms.</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>Based on these exploratory results, hypotheses relevant to the CHILL project are derived, providing a foundation for future model refinement and empirical investigation.</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="fu"># Planned Schedule</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>| Date | Task | Doc/Link |</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>|---------------|------------------------------------------|---------------|</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>| **31.01.2026** | Finalising the proposal | <span class="co">[</span><span class="ot">Proposal</span><span class="co">](index.pdf)</span> |</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>| **30.04.2026** | Complete the conceptual outline for the “Cognitive Interpretation” *(R)* |  |</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>| **15.05.2026** | Integrate the approach into PersChange *(Python)* |  |</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>| ***??.05.2026*** | Master’s thesis presentation *(date to be arranged with W. Bleidorn)* |  |</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>| ***??.06.2026*** | Master’s examination *(date to be arranged with W. Bleidorn)* |  |</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>| **30.06.2026** | Finalising the integration in PersChange *(Python)* |  |</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>| **30.08.2026** | Conduct the planned investigations and derive hypotheses relevant to the CHILL project from the findings |  |</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>| **30.09.2026** | Submit draft version of the thesis |  |</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>| ***??.10.2026*** | Master’s thesis presentation *(date to be arranged with W. Bleidorn)* |  |</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>| **01.12.2026** | Submit final version of the thesis |  |</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
