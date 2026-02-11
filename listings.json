@@ -8,9 +8,10 @@
     ]
   },
   {
-    "listing": "/Cognition.html",
+    "listing": "/Concepts_Cognition.html",
     "items": [
-      "/Cognition/Cognitive_Bias.html"
+      "/Concepts/Concept_01.html",
+      "/Concepts/Exampels.html"
     ]
   },
   {
