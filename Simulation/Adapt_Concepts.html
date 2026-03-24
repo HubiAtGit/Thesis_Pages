@@ -145,7 +145,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#create-random-experiences" id="toc-create-random-experiences" class="nav-link" data-scroll-target="#create-random-experiences">Create random Experiences</a></li>
   <li><a href="#create-copyies-for-each-concept" id="toc-create-copyies-for-each-concept" class="nav-link" data-scroll-target="#create-copyies-for-each-concept">Create Copyies for each Concept</a></li>
   <li><a href="#simulation" id="toc-simulation" class="nav-link" data-scroll-target="#simulation">Simulation</a></li>
-  <li><a href="#visualisation" id="toc-visualisation" class="nav-link" data-scroll-target="#visualisation">Visualisation</a></li>
+  <li>
+<a href="#visualisation" id="toc-visualisation" class="nav-link" data-scroll-target="#visualisation">Visualisation</a>
+  <ul class="collapse">
+<li><a href="#concept-1" id="toc-concept-1" class="nav-link" data-scroll-target="#concept-1">Concept 1</a></li>
+  <li><a href="#concept-2" id="toc-concept-2" class="nav-link" data-scroll-target="#concept-2">Concept 2</a></li>
+  </ul>
+</li>
   </ul></nav>
     </div>
 <!-- main -->
@@ -167,7 +173,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">23.03.2026</p>
+      <p class="date">24.03.2026</p>
     </div>
   </div>
   
@@ -254,12 +260,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">intpre</span> <span class="op">&lt;-</span> <span class="fu">clone_interpreter_agent_ID</span><span class="op">(</span></span>
 <span>    <span class="va">intpre</span>, </span>
 <span>    from <span class="op">=</span> <span class="st">"Concept1_1"</span>, </span>
-<span>    to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Concept1_2"</span>, <span class="st">"Concept1_3"</span>, <span class="st">"Concept1_4"</span>, <span class="st">"Concept2_1"</span><span class="op">)</span>,</span>
-<span>    intpre_typ <span class="op">=</span> <span class="va">concepts</span><span class="op">$</span><span class="va">intpre_typ</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Overwriting existing 'to' agent_ID(s): Concept1_2, Concept1_3, Concept1_4, Concept2_1</code></pre>
-</div>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">intpre</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span>    to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Concept1_2"</span>, <span class="st">"Concept1_3"</span>, <span class="st">"Concept1_4"</span>, <span class="st">"Concept2"</span><span class="op">)</span>,</span>
+<span>    intpre_typ <span class="op">=</span> <span class="va">concepts</span><span class="op">$</span><span class="va">intpre_typ</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/str.html">str</a></span><span class="op">(</span><span class="va">intpre</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>'data.frame':   5 obs. of  21 variables:
  $ intpre_ID : chr  "ID_Concept1_1_fea_1_cog_1" "ID_Concept1_2_fea_1_cog_1" "ID_Concept1_3_fea_1_cog_1" "ID_Concept1_4_fea_1_cog_1" ...
@@ -286,10 +289,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">start_exp</span> <span class="op">&lt;-</span> <span class="fu">clone_experiences_agent_ID</span><span class="op">(</span></span>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">start_exp</span> <span class="op">&lt;-</span> <span class="fu">clone_experiences_agent_ID</span><span class="op">(</span></span>
 <span>    <span class="va">exp</span>,</span>
 <span>    from <span class="op">=</span> <span class="st">"Concept1_1"</span>, </span>
-<span>    to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Concept1_2"</span>, <span class="st">"Concept1_3"</span>, <span class="st">"Concept1_4"</span>, <span class="st">"Concept2_1"</span><span class="op">)</span><span class="op">)</span></span>
+<span>    to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Concept1_2"</span>, <span class="st">"Concept1_3"</span>, <span class="st">"Concept1_4"</span>, <span class="st">"Concept2"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">start_exp</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  step   agent_ID sit_ID fea_dim fea_acc       fea cog_dim cog_acc       cog
@@ -303,604 +306,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section><section id="simulation" class="level2"><h2 class="anchored" data-anchor-id="simulation">Simulation</h2>
 <div class="cell">
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">sim_rnd</span><span class="op">(</span><span class="va">intpre</span>, <span class="va">start_exp</span>, fea_dim <span class="op">=</span> <span class="fl">1</span>, fea_m <span class="op">=</span> <span class="fl">0.6</span>, fea_sd <span class="op">=</span> <span class="fl">0.05</span>, n <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_2 type=ID_Concept1_2_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_4 type=ID_Concept1_4_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52
-Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Fit failed → agent=Concept1_1 type=ID_Concept1_1_fea_1_cog_1 code=52</code></pre>
-</div>
-<div class="sourceCode" id="cb188"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">exp</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">$</span><span class="va">ex</span></span>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu">sim_rnd</span><span class="op">(</span><span class="va">intpre</span>, <span class="va">start_exp</span>, fea_dim <span class="op">=</span> <span class="fl">1</span>, fea_m <span class="op">=</span> <span class="fl">0.6</span>, fea_sd <span class="op">=</span> <span class="fl">0.05</span>, n <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span>
+<span><span class="va">exp</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">$</span><span class="va">ex</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">tail</a></span><span class="op">(</span><span class="va">exp</span>,<span class="fl">6</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     step   agent_ID  sit_ID fea_dim fea_acc       fea cog_dim cog_acc
-2745  499 Concept2_1 rnd_499       1       1 0.6786696       1       1
+2745  499   Concept2 rnd_499       1       1 0.6786696       1       1
 2746  500 Concept1_1 rnd_500       1       1 0.5595328       1       1
 2747  500 Concept1_2 rnd_500       1       1 0.5595328       1       1
 2748  500 Concept1_3 rnd_500       1       1 0.5595328       1       1
 2749  500 Concept1_4 rnd_500       1       1 0.5595328       1       1
-2750  500 Concept2_1 rnd_500       1       1 0.5595328       1       1
+2750  500   Concept2 rnd_500       1       1 0.5595328       1       1
            cog
 2745 0.6089363
 2746 0.5523161
@@ -909,16 +325,16 @@ Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></p
 2749 0.5554319
 2750 0.5429582</code></pre>
 </div>
-<div class="sourceCode" id="cb190"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">TL</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">$</span><span class="va">TL</span></span>
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">TL</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">$</span><span class="va">TL</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">tail</a></span><span class="op">(</span><span class="va">TL</span>,<span class="fl">6</span><span class="op">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>     time   agent_ID                 intpre_ID in_typ in_dim out_typ out_dim
-2495  499 Concept2_1 ID_Concept2_1_fea_1_cog_1    fea      1     cog       1
+2495  499   Concept2   ID_Concept2_fea_1_cog_1    fea      1     cog       1
 2496  500 Concept1_1 ID_Concept1_1_fea_1_cog_1    fea      1     cog       1
 2497  500 Concept1_2 ID_Concept1_2_fea_1_cog_1    fea      1     cog       1
 2498  500 Concept1_3 ID_Concept1_3_fea_1_cog_1    fea      1     cog       1
 2499  500 Concept1_4 ID_Concept1_4_fea_1_cog_1    fea      1     cog       1
-2500  500 Concept2_1 ID_Concept2_1_fea_1_cog_1    fea      1     cog       1
+2500  500   Concept2   ID_Concept2_fea_1_cog_1    fea      1     cog       1
      stats n_exp n_acc      in_m     in_sd     out_m     out_sd intpre_typ
 2495  TRUE   548   548 0.5772017 0.1048890 0.5533875 0.05841769      beta4
 2496  TRUE   549   549 0.5773865 0.1048827 0.5626729 0.06112501    linear2
@@ -936,8 +352,10 @@ Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></p
 </div>
 </div>
 </section><section id="visualisation" class="level2"><h2 class="anchored" data-anchor-id="visualisation">Visualisation</h2>
+<section id="concept-1" class="level3"><h3 class="anchored" data-anchor-id="concept-1">Concept 1</h3>
+<section id="fit-linear-model-with-two-parameters" class="level4"><h4 class="anchored" data-anchor-id="fit-linear-model-with-two-parameters">1. Fit Linear model with two parameters</h4>
 <div class="cell">
-<div class="sourceCode" id="cb192"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_experiences</span><span class="op">(</span><span class="st">"Concept1_1"</span>, <span class="va">exp</span>, <span class="va">TL</span>, title <span class="op">=</span> <span class="st">"Plot for Concept 1.1 (linear 2 par)"</span>, save <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_experiences</span><span class="op">(</span><span class="st">"Concept1_1"</span>, <span class="va">exp</span>, <span class="va">TL</span>, title <span class="op">=</span> <span class="st">"Plot for Concept 1.1 (linear 2 par)"</span>, save <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="Adapt_Concepts_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
@@ -945,8 +363,9 @@ Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></p
 </div>
 </div>
 </div>
+</section><section id="fit-linear-model-with-three-parameters" class="level4"><h4 class="anchored" data-anchor-id="fit-linear-model-with-three-parameters">2. Fit linear model with three parameters</h4>
 <div class="cell">
-<div class="sourceCode" id="cb193"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_experiences</span><span class="op">(</span><span class="st">"Concept1_2"</span>, <span class="va">exp</span>, <span class="va">TL</span>, title <span class="op">=</span> <span class="st">"Plot for Concept 1.2 (linear 3 par)"</span>, save <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_experiences</span><span class="op">(</span><span class="st">"Concept1_2"</span>, <span class="va">exp</span>, <span class="va">TL</span>, title <span class="op">=</span> <span class="st">"Plot for Concept 1.2 (linear 3 par)"</span>, save <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="Adapt_Concepts_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
@@ -954,8 +373,9 @@ Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></p
 </div>
 </div>
 </div>
+</section><section id="fit-disigmoid-model-with-two-parameters" class="level4"><h4 class="anchored" data-anchor-id="fit-disigmoid-model-with-two-parameters">3. Fit disigmoid model with two parameters</h4>
 <div class="cell">
-<div class="sourceCode" id="cb194"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_experiences</span><span class="op">(</span><span class="st">"Concept1_3"</span>, <span class="va">exp</span>, <span class="va">TL</span>, title <span class="op">=</span> <span class="st">"Plot for Concept 1.3 (sigmoid 2 par)"</span>, save <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_experiences</span><span class="op">(</span><span class="st">"Concept1_3"</span>, <span class="va">exp</span>, <span class="va">TL</span>, title <span class="op">=</span> <span class="st">"Plot for Concept 1.3 (sigmoid 2 par)"</span>, save <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="Adapt_Concepts_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
@@ -963,8 +383,9 @@ Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></p
 </div>
 </div>
 </div>
+</section><section id="fit-disigmoid-model-with-four-parameters" class="level4"><h4 class="anchored" data-anchor-id="fit-disigmoid-model-with-four-parameters">4. Fit disigmoid model with four parameters</h4>
 <div class="cell">
-<div class="sourceCode" id="cb195"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_experiences</span><span class="op">(</span><span class="st">"Concept1_4"</span>, <span class="va">exp</span>, <span class="va">TL</span>, title <span class="op">=</span> <span class="st">"Plot for Concept 1.4 (sigmoid 4 par)"</span>, save <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_experiences</span><span class="op">(</span><span class="st">"Concept1_4"</span>, <span class="va">exp</span>, <span class="va">TL</span>, title <span class="op">=</span> <span class="st">"Plot for Concept 1.4 (sigmoid 4 par)"</span>, save <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="Adapt_Concepts_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
@@ -972,8 +393,10 @@ Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></p
 </div>
 </div>
 </div>
+</section></section><section id="concept-2" class="level3"><h3 class="anchored" data-anchor-id="concept-2">Concept 2</h3>
+<section id="beta-distribution-model-with-four-parameters" class="level4"><h4 class="anchored" data-anchor-id="beta-distribution-model-with-four-parameters">Beta distribution model with four parameters</h4>
 <div class="cell">
-<div class="sourceCode" id="cb196"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_experiences</span><span class="op">(</span><span class="st">"Concept2_1"</span>, <span class="va">exp</span>, <span class="va">TL</span>, title <span class="op">=</span> <span class="st">"Plot for Concept 2.1 (beta 2x2 par)"</span>, save <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">plot_experiences</span><span class="op">(</span><span class="st">"Concept2"</span>, <span class="va">exp</span>, <span class="va">TL</span>, title <span class="op">=</span> <span class="st">"Plot for Concept 2 (beta 2x2 par)"</span>, save <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="Adapt_Concepts_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
@@ -986,7 +409,7 @@ Fit failed → agent=Concept1_3 type=ID_Concept1_3_fea_1_cog_1 code=52</code></p
 
 <!-- -->
 
-</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></section></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
     const mode = bsSheetEl.getAttribute("data-mode");
@@ -1457,121 +880,137 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
 });
 </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="sourceCode" id="cb197" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb197-1"><a href="#cb197-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb197-2"><a href="#cb197-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Adapt"</span></span>
-<span id="cb197-3"><a href="#cb197-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Hubert Bächli"</span></span>
-<span id="cb197-4"><a href="#cb197-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
-<span id="cb197-5"><a href="#cb197-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb197-6"><a href="#cb197-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-7"><a href="#cb197-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup, include=FALSE}</span></span>
-<span id="cb197-8"><a href="#cb197-8" aria-hidden="true" tabindex="-1"></a><span class="in">knitr::opts_chunk$set(echo = TRUE)</span></span>
-<span id="cb197-9"><a href="#cb197-9" aria-hidden="true" tabindex="-1"></a><span class="in">library(here)</span></span>
-<span id="cb197-10"><a href="#cb197-10" aria-hidden="true" tabindex="-1"></a><span class="in">library(tidyverse)</span></span>
-<span id="cb197-11"><a href="#cb197-11" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-12"><a href="#cb197-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-13"><a href="#cb197-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Definitions</span></span>
-<span id="cb197-14"><a href="#cb197-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-17"><a href="#cb197-17" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb197-18"><a href="#cb197-18" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">"Simulation"</span>, <span class="st">"Startup.r"</span>))</span>
-<span id="cb197-19"><a href="#cb197-19" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb197-20"><a href="#cb197-20" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-21"><a href="#cb197-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-24"><a href="#cb197-24" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb197-25"><a href="#cb197-25" aria-hidden="true" tabindex="-1"></a>concepts <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb197-26"><a href="#cb197-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">Concept =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">4</span>), <span class="dv">2</span>),</span>
-<span id="cb197-27"><a href="#cb197-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">intpre_typ =</span> <span class="fu">c</span>(<span class="st">"linear2"</span>, <span class="st">"linear3"</span>,</span>
-<span id="cb197-28"><a href="#cb197-28" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"disigmoid2"</span>, <span class="st">"disigmoid4"</span>, </span>
-<span id="cb197-29"><a href="#cb197-29" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"beta4"</span>))</span>
-<span id="cb197-30"><a href="#cb197-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-31"><a href="#cb197-31" aria-hidden="true" tabindex="-1"></a>concepts</span>
-<span id="cb197-32"><a href="#cb197-32" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-33"><a href="#cb197-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-36"><a href="#cb197-36" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb197-37"><a href="#cb197-37" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb197-38"><a href="#cb197-38" aria-hidden="true" tabindex="-1"></a>types <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb197-39"><a href="#cb197-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">agent_ID =</span> <span class="fu">rep</span>(<span class="st">"Concept1_1"</span>, n),</span>
-<span id="cb197-40"><a href="#cb197-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">intpre_typ =</span> <span class="fu">rep</span>(concepts<span class="sc">$</span>intpre_typ[<span class="dv">1</span>], n),</span>
-<span id="cb197-41"><a href="#cb197-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">in_dim =</span> <span class="dv">1</span>,</span>
-<span id="cb197-42"><a href="#cb197-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">out_typ =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"cog"</span>), n),</span>
-<span id="cb197-43"><a href="#cb197-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">out_dim =</span> <span class="dv">1</span>,</span>
-<span id="cb197-44"><a href="#cb197-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_exp =</span> <span class="fu">rep</span>(<span class="dv">50</span>, n),</span>
-<span id="cb197-45"><a href="#cb197-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">in_m =</span> <span class="fu">c</span>(<span class="fl">0.3</span>),</span>
-<span id="cb197-46"><a href="#cb197-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">in_sd =</span> <span class="fu">c</span>(<span class="fl">0.2</span>),</span>
-<span id="cb197-47"><a href="#cb197-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">out_m =</span> <span class="fu">c</span>(<span class="fl">0.4</span>),</span>
-<span id="cb197-48"><a href="#cb197-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">out_sd =</span> <span class="fu">c</span>(<span class="fl">0.12</span>),</span>
-<span id="cb197-49"><a href="#cb197-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">interact =</span> <span class="cn">FALSE</span></span>
-<span id="cb197-50"><a href="#cb197-50" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb197-51"><a href="#cb197-51" aria-hidden="true" tabindex="-1"></a>types</span>
-<span id="cb197-52"><a href="#cb197-52" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-53"><a href="#cb197-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-54"><a href="#cb197-54" aria-hidden="true" tabindex="-1"></a><span class="fu">## Create Interpreter Dataframe</span></span>
-<span id="cb197-55"><a href="#cb197-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-58"><a href="#cb197-58" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb197-59"><a href="#cb197-59" aria-hidden="true" tabindex="-1"></a>intpre <span class="ot">&lt;-</span> <span class="fu">create_interpreter_types</span>(types)</span>
-<span id="cb197-60"><a href="#cb197-60" aria-hidden="true" tabindex="-1"></a>intpre</span>
-<span id="cb197-61"><a href="#cb197-61" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-62"><a href="#cb197-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-63"><a href="#cb197-63" aria-hidden="true" tabindex="-1"></a><span class="fu">## Create random Experiences</span></span>
-<span id="cb197-64"><a href="#cb197-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-67"><a href="#cb197-67" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb197-68"><a href="#cb197-68" aria-hidden="true" tabindex="-1"></a>exp <span class="ot">&lt;-</span> <span class="fu">create_rnd_experiences_intepreter</span>(intpre, <span class="at">step =</span> <span class="dv">0</span>, <span class="at">blur =</span> <span class="fl">0.01</span>)</span>
-<span id="cb197-69"><a href="#cb197-69" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(exp)</span>
-<span id="cb197-70"><a href="#cb197-70" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-71"><a href="#cb197-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-72"><a href="#cb197-72" aria-hidden="true" tabindex="-1"></a><span class="fu">## Create Copyies for each Concept</span></span>
-<span id="cb197-73"><a href="#cb197-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-76"><a href="#cb197-76" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb197-77"><a href="#cb197-77" aria-hidden="true" tabindex="-1"></a>intpre <span class="ot">&lt;-</span> <span class="fu">clone_interpreter_agent_ID</span>(</span>
-<span id="cb197-78"><a href="#cb197-78" aria-hidden="true" tabindex="-1"></a>    intpre, </span>
-<span id="cb197-79"><a href="#cb197-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">from =</span> <span class="st">"Concept1_1"</span>, </span>
-<span id="cb197-80"><a href="#cb197-80" aria-hidden="true" tabindex="-1"></a>    <span class="at">to =</span> <span class="fu">c</span>(<span class="st">"Concept1_2"</span>, <span class="st">"Concept1_3"</span>, <span class="st">"Concept1_4"</span>, <span class="st">"Concept2_1"</span>),</span>
-<span id="cb197-81"><a href="#cb197-81" aria-hidden="true" tabindex="-1"></a>    <span class="at">intpre_typ =</span> concepts<span class="sc">$</span>intpre_typ[<span class="sc">-</span><span class="dv">1</span>])</span>
-<span id="cb197-82"><a href="#cb197-82" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(intpre)</span>
-<span id="cb197-83"><a href="#cb197-83" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-84"><a href="#cb197-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-87"><a href="#cb197-87" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb197-88"><a href="#cb197-88" aria-hidden="true" tabindex="-1"></a>start_exp <span class="ot">&lt;-</span> <span class="fu">clone_experiences_agent_ID</span>(</span>
-<span id="cb197-89"><a href="#cb197-89" aria-hidden="true" tabindex="-1"></a>    exp,</span>
-<span id="cb197-90"><a href="#cb197-90" aria-hidden="true" tabindex="-1"></a>    <span class="at">from =</span> <span class="st">"Concept1_1"</span>, </span>
-<span id="cb197-91"><a href="#cb197-91" aria-hidden="true" tabindex="-1"></a>    <span class="at">to =</span> <span class="fu">c</span>(<span class="st">"Concept1_2"</span>, <span class="st">"Concept1_3"</span>, <span class="st">"Concept1_4"</span>, <span class="st">"Concept2_1"</span>))</span>
-<span id="cb197-92"><a href="#cb197-92" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(start_exp)</span>
-<span id="cb197-93"><a href="#cb197-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-94"><a href="#cb197-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-95"><a href="#cb197-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## Simulation</span></span>
-<span id="cb197-96"><a href="#cb197-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-99"><a href="#cb197-99" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb197-100"><a href="#cb197-100" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">sim_rnd</span>(intpre, start_exp, <span class="at">fea_dim =</span> <span class="dv">1</span>, <span class="at">fea_m =</span> <span class="fl">0.6</span>, <span class="at">fea_sd =</span> <span class="fl">0.05</span>, <span class="at">n =</span> <span class="dv">500</span>)</span>
-<span id="cb197-101"><a href="#cb197-101" aria-hidden="true" tabindex="-1"></a>exp <span class="ot">&lt;-</span> res<span class="sc">$</span>ex</span>
-<span id="cb197-102"><a href="#cb197-102" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(exp,<span class="dv">6</span>)</span>
-<span id="cb197-103"><a href="#cb197-103" aria-hidden="true" tabindex="-1"></a>TL <span class="ot">&lt;-</span> res<span class="sc">$</span>TL</span>
-<span id="cb197-104"><a href="#cb197-104" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(TL,<span class="dv">6</span>)</span>
-<span id="cb197-105"><a href="#cb197-105" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-106"><a href="#cb197-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-107"><a href="#cb197-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## Visualisation</span></span>
-<span id="cb197-108"><a href="#cb197-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-109"><a href="#cb197-109" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width="100%"}</span></span>
-<span id="cb197-110"><a href="#cb197-110" aria-hidden="true" tabindex="-1"></a><span class="in">plot_experiences("Concept1_1", exp, TL, title = "Plot for Concept 1.1 (linear 2 par)", save = NULL) </span></span>
-<span id="cb197-111"><a href="#cb197-111" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-112"><a href="#cb197-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-113"><a href="#cb197-113" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width="100%"}</span></span>
-<span id="cb197-114"><a href="#cb197-114" aria-hidden="true" tabindex="-1"></a><span class="in">plot_experiences("Concept1_2", exp, TL, title = "Plot for Concept 1.2 (linear 3 par)", save = NULL) </span></span>
-<span id="cb197-115"><a href="#cb197-115" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-116"><a href="#cb197-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-117"><a href="#cb197-117" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width="100%"}</span></span>
-<span id="cb197-118"><a href="#cb197-118" aria-hidden="true" tabindex="-1"></a><span class="in">plot_experiences("Concept1_3", exp, TL, title = "Plot for Concept 1.3 (sigmoid 2 par)", save = NULL) </span></span>
-<span id="cb197-119"><a href="#cb197-119" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-120"><a href="#cb197-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-121"><a href="#cb197-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width="100%"}</span></span>
-<span id="cb197-122"><a href="#cb197-122" aria-hidden="true" tabindex="-1"></a><span class="in">plot_experiences("Concept1_4", exp, TL, title = "Plot for Concept 1.4 (sigmoid 4 par)", save = NULL) </span></span>
-<span id="cb197-123"><a href="#cb197-123" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-124"><a href="#cb197-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-125"><a href="#cb197-125" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width="100%"}</span></span>
-<span id="cb197-126"><a href="#cb197-126" aria-hidden="true" tabindex="-1"></a><span class="in">plot_experiences("Concept2_1", exp, TL, title = "Plot for Concept 2.1 (beta 2x2 par)", save = NULL) </span></span>
-<span id="cb197-127"><a href="#cb197-127" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb197-128"><a href="#cb197-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb197-129"><a href="#cb197-129" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="html"}</span>
-<span id="cb197-130"><a href="#cb197-130" aria-hidden="true" tabindex="-1"></a>&lt;a href="javascript:history.back()"&gt;← Back&lt;/a&gt;</span>
-<span id="cb197-131"><a href="#cb197-131" aria-hidden="true" tabindex="-1"></a>:::</span>
+<div class="sourceCode" id="cb23" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Adapt"</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Hubert Bächli"</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> last-modified</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup, include=FALSE}</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="in">knitr::opts_chunk$set(echo = TRUE)</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="in">library(here)</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="in">library(tidyverse)</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Definitions</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">"Simulation"</span>, <span class="st">"Startup.r"</span>))</span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>concepts <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">Concept =</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">4</span>), <span class="dv">2</span>),</span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">intpre_typ =</span> <span class="fu">c</span>(<span class="st">"linear2"</span>, <span class="st">"linear3"</span>,</span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"disigmoid2"</span>, <span class="st">"disigmoid4"</span>, </span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"beta4"</span>))</span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a>concepts</span>
+<span id="cb23-32"><a href="#cb23-32" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-33"><a href="#cb23-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-36"><a href="#cb23-36" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb23-38"><a href="#cb23-38" aria-hidden="true" tabindex="-1"></a>types <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb23-39"><a href="#cb23-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">agent_ID =</span> <span class="fu">rep</span>(<span class="st">"Concept1_1"</span>, n),</span>
+<span id="cb23-40"><a href="#cb23-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">intpre_typ =</span> <span class="fu">rep</span>(concepts<span class="sc">$</span>intpre_typ[<span class="dv">1</span>], n),</span>
+<span id="cb23-41"><a href="#cb23-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">in_dim =</span> <span class="dv">1</span>,</span>
+<span id="cb23-42"><a href="#cb23-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">out_typ =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"cog"</span>), n),</span>
+<span id="cb23-43"><a href="#cb23-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">out_dim =</span> <span class="dv">1</span>,</span>
+<span id="cb23-44"><a href="#cb23-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_exp =</span> <span class="fu">rep</span>(<span class="dv">50</span>, n),</span>
+<span id="cb23-45"><a href="#cb23-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">in_m =</span> <span class="fu">c</span>(<span class="fl">0.3</span>),</span>
+<span id="cb23-46"><a href="#cb23-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">in_sd =</span> <span class="fu">c</span>(<span class="fl">0.2</span>),</span>
+<span id="cb23-47"><a href="#cb23-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">out_m =</span> <span class="fu">c</span>(<span class="fl">0.4</span>),</span>
+<span id="cb23-48"><a href="#cb23-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">out_sd =</span> <span class="fu">c</span>(<span class="fl">0.12</span>),</span>
+<span id="cb23-49"><a href="#cb23-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">interact =</span> <span class="cn">FALSE</span></span>
+<span id="cb23-50"><a href="#cb23-50" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-51"><a href="#cb23-51" aria-hidden="true" tabindex="-1"></a>types</span>
+<span id="cb23-52"><a href="#cb23-52" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-53"><a href="#cb23-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-54"><a href="#cb23-54" aria-hidden="true" tabindex="-1"></a><span class="fu">## Create Interpreter Dataframe</span></span>
+<span id="cb23-55"><a href="#cb23-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-58"><a href="#cb23-58" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb23-59"><a href="#cb23-59" aria-hidden="true" tabindex="-1"></a>intpre <span class="ot">&lt;-</span> <span class="fu">create_interpreter_types</span>(types)</span>
+<span id="cb23-60"><a href="#cb23-60" aria-hidden="true" tabindex="-1"></a>intpre</span>
+<span id="cb23-61"><a href="#cb23-61" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-62"><a href="#cb23-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-63"><a href="#cb23-63" aria-hidden="true" tabindex="-1"></a><span class="fu">## Create random Experiences</span></span>
+<span id="cb23-64"><a href="#cb23-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-67"><a href="#cb23-67" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb23-68"><a href="#cb23-68" aria-hidden="true" tabindex="-1"></a>exp <span class="ot">&lt;-</span> <span class="fu">create_rnd_experiences_intepreter</span>(intpre, <span class="at">step =</span> <span class="dv">0</span>, <span class="at">blur =</span> <span class="fl">0.01</span>)</span>
+<span id="cb23-69"><a href="#cb23-69" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(exp)</span>
+<span id="cb23-70"><a href="#cb23-70" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-71"><a href="#cb23-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-72"><a href="#cb23-72" aria-hidden="true" tabindex="-1"></a><span class="fu">## Create Copyies for each Concept</span></span>
+<span id="cb23-73"><a href="#cb23-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-76"><a href="#cb23-76" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb23-77"><a href="#cb23-77" aria-hidden="true" tabindex="-1"></a>intpre <span class="ot">&lt;-</span> <span class="fu">clone_interpreter_agent_ID</span>(</span>
+<span id="cb23-78"><a href="#cb23-78" aria-hidden="true" tabindex="-1"></a>    intpre, </span>
+<span id="cb23-79"><a href="#cb23-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">from =</span> <span class="st">"Concept1_1"</span>, </span>
+<span id="cb23-80"><a href="#cb23-80" aria-hidden="true" tabindex="-1"></a>    <span class="at">to =</span> <span class="fu">c</span>(<span class="st">"Concept1_2"</span>, <span class="st">"Concept1_3"</span>, <span class="st">"Concept1_4"</span>, <span class="st">"Concept2"</span>),</span>
+<span id="cb23-81"><a href="#cb23-81" aria-hidden="true" tabindex="-1"></a>    <span class="at">intpre_typ =</span> concepts<span class="sc">$</span>intpre_typ[<span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb23-82"><a href="#cb23-82" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(intpre)</span>
+<span id="cb23-83"><a href="#cb23-83" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-84"><a href="#cb23-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-87"><a href="#cb23-87" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb23-88"><a href="#cb23-88" aria-hidden="true" tabindex="-1"></a>start_exp <span class="ot">&lt;-</span> <span class="fu">clone_experiences_agent_ID</span>(</span>
+<span id="cb23-89"><a href="#cb23-89" aria-hidden="true" tabindex="-1"></a>    exp,</span>
+<span id="cb23-90"><a href="#cb23-90" aria-hidden="true" tabindex="-1"></a>    <span class="at">from =</span> <span class="st">"Concept1_1"</span>, </span>
+<span id="cb23-91"><a href="#cb23-91" aria-hidden="true" tabindex="-1"></a>    <span class="at">to =</span> <span class="fu">c</span>(<span class="st">"Concept1_2"</span>, <span class="st">"Concept1_3"</span>, <span class="st">"Concept1_4"</span>, <span class="st">"Concept2"</span>))</span>
+<span id="cb23-92"><a href="#cb23-92" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(start_exp)</span>
+<span id="cb23-93"><a href="#cb23-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-94"><a href="#cb23-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-95"><a href="#cb23-95" aria-hidden="true" tabindex="-1"></a><span class="fu">## Simulation</span></span>
+<span id="cb23-96"><a href="#cb23-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-99"><a href="#cb23-99" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb23-100"><a href="#cb23-100" aria-hidden="true" tabindex="-1"></a><span class="co">#| warning: false</span></span>
+<span id="cb23-101"><a href="#cb23-101" aria-hidden="true" tabindex="-1"></a><span class="co">#| message: false</span></span>
+<span id="cb23-102"><a href="#cb23-102" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">sim_rnd</span>(intpre, start_exp, <span class="at">fea_dim =</span> <span class="dv">1</span>, <span class="at">fea_m =</span> <span class="fl">0.6</span>, <span class="at">fea_sd =</span> <span class="fl">0.05</span>, <span class="at">n =</span> <span class="dv">500</span>)</span>
+<span id="cb23-103"><a href="#cb23-103" aria-hidden="true" tabindex="-1"></a>exp <span class="ot">&lt;-</span> res<span class="sc">$</span>ex</span>
+<span id="cb23-104"><a href="#cb23-104" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(exp,<span class="dv">6</span>)</span>
+<span id="cb23-105"><a href="#cb23-105" aria-hidden="true" tabindex="-1"></a>TL <span class="ot">&lt;-</span> res<span class="sc">$</span>TL</span>
+<span id="cb23-106"><a href="#cb23-106" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(TL,<span class="dv">6</span>)</span>
+<span id="cb23-107"><a href="#cb23-107" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-108"><a href="#cb23-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-109"><a href="#cb23-109" aria-hidden="true" tabindex="-1"></a><span class="fu">## Visualisation</span></span>
+<span id="cb23-110"><a href="#cb23-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-111"><a href="#cb23-111" aria-hidden="true" tabindex="-1"></a><span class="fu">### Concept 1 </span></span>
+<span id="cb23-112"><a href="#cb23-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-113"><a href="#cb23-113" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 1. Fit Linear model with two parameters</span></span>
+<span id="cb23-114"><a href="#cb23-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-115"><a href="#cb23-115" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width="100%"}</span></span>
+<span id="cb23-116"><a href="#cb23-116" aria-hidden="true" tabindex="-1"></a><span class="in">plot_experiences("Concept1_1", exp, TL, title = "Plot for Concept 1.1 (linear 2 par)", save = NULL) </span></span>
+<span id="cb23-117"><a href="#cb23-117" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-118"><a href="#cb23-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-119"><a href="#cb23-119" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 2. Fit linear model with three parameters</span></span>
+<span id="cb23-120"><a href="#cb23-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-121"><a href="#cb23-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width="100%"}</span></span>
+<span id="cb23-122"><a href="#cb23-122" aria-hidden="true" tabindex="-1"></a><span class="in">plot_experiences("Concept1_2", exp, TL, title = "Plot for Concept 1.2 (linear 3 par)", save = NULL) </span></span>
+<span id="cb23-123"><a href="#cb23-123" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-124"><a href="#cb23-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-125"><a href="#cb23-125" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 3. Fit disigmoid model with two parameters</span></span>
+<span id="cb23-126"><a href="#cb23-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-127"><a href="#cb23-127" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width="100%"}</span></span>
+<span id="cb23-128"><a href="#cb23-128" aria-hidden="true" tabindex="-1"></a><span class="in">plot_experiences("Concept1_3", exp, TL, title = "Plot for Concept 1.3 (sigmoid 2 par)", save = NULL) </span></span>
+<span id="cb23-129"><a href="#cb23-129" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-130"><a href="#cb23-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-131"><a href="#cb23-131" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 4. Fit disigmoid model with four parameters</span></span>
+<span id="cb23-132"><a href="#cb23-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-133"><a href="#cb23-133" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width="100%"}</span></span>
+<span id="cb23-134"><a href="#cb23-134" aria-hidden="true" tabindex="-1"></a><span class="in">plot_experiences("Concept1_4", exp, TL, title = "Plot for Concept 1.4 (sigmoid 4 par)", save = NULL) </span></span>
+<span id="cb23-135"><a href="#cb23-135" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-136"><a href="#cb23-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-137"><a href="#cb23-137" aria-hidden="true" tabindex="-1"></a><span class="fu">### Concept 2</span></span>
+<span id="cb23-138"><a href="#cb23-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-139"><a href="#cb23-139" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Beta distribution model with four parameters</span></span>
+<span id="cb23-140"><a href="#cb23-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-141"><a href="#cb23-141" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, out.width="100%"}</span></span>
+<span id="cb23-142"><a href="#cb23-142" aria-hidden="true" tabindex="-1"></a><span class="in">plot_experiences("Concept2", exp, TL, title = "Plot for Concept 2 (beta 2x2 par)", save = NULL) </span></span>
+<span id="cb23-143"><a href="#cb23-143" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb23-144"><a href="#cb23-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-145"><a href="#cb23-145" aria-hidden="true" tabindex="-1"></a>::: {.content-visible when-format="html"}</span>
+<span id="cb23-146"><a href="#cb23-146" aria-hidden="true" tabindex="-1"></a>&lt;a href="javascript:history.back()"&gt;← Back&lt;/a&gt;</span>
+<span id="cb23-147"><a href="#cb23-147" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
